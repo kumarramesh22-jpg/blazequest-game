@@ -32,7 +32,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  padding: 10px 14px 24px;
+  padding: 10px 14px 28px;
 }
 
 .hidden {
@@ -48,7 +48,7 @@ body {
 }
 
 .brand {
-  font-size: 1.2rem;
+  font-size: 1.18rem;
   font-weight: 900;
   background: linear-gradient(90deg, #ffbe0b, #fb5607, #ff006e);
   -webkit-background-clip: text;
@@ -64,22 +64,21 @@ body {
   -webkit-text-fill-color: #fff;
   padding: 2px 6px;
   border-radius: 6px;
-  letter-spacing: 0.5px;
 }
 
 .top-controls {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 
 .lang-btn {
   background: rgba(250, 204, 21, 0.16);
   border: 1px solid rgba(250, 204, 21, 0.45);
   color: #fef08a;
-  padding: 5px 8px;
+  padding: 5px 7px;
   border-radius: 9px;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -90,7 +89,7 @@ body {
   color: #7dd3fc;
   padding: 4px 8px;
   border-radius: 999px;
-  font-size: 0.76rem;
+  font-size: 0.75rem;
 }
 
 .icon-btn {
@@ -122,12 +121,12 @@ body {
   border: 1px solid rgba(255, 110, 0, 0.5);
   box-shadow: 0 10px 30px rgba(255, 60, 0, 0.2);
   border-radius: 20px;
-  padding: 16px 14px;
+  padding: 15px 14px;
   text-align: center;
 }
 
 .flame-emblem {
-  font-size: 2.3rem;
+  font-size: 2.2rem;
   margin-bottom: 4px;
   animation: pulse 1.8s ease-in-out infinite;
 }
@@ -137,13 +136,11 @@ body {
   50% { transform: scale(1.08); }
 }
 
-.hero-card h1 {
-  font-size: 1.9rem;
-}
+.hero-card h1 { font-size: 1.85rem; }
 
 .subtitle {
   color: #fde68a;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   margin: 4px 0 10px;
 }
 
@@ -221,20 +218,9 @@ body {
   border-color: #fbbf24;
 }
 
-.hero-emoji {
-  font-size: 1.7rem;
-  margin-bottom: 3px;
-}
-
-.hero-tile h4 {
-  font-size: 0.76rem;
-}
-
-.hero-perk {
-  font-size: 0.64rem;
-  color: #cbd5e1;
-  margin: 2px 0;
-}
+.hero-emoji { font-size: 1.7rem; margin-bottom: 3px; }
+.hero-tile h4 { font-size: 0.76rem; }
+.hero-perk { font-size: 0.64rem; color: #cbd5e1; margin: 2px 0; }
 
 .hero-cost {
   display: inline-block;
@@ -260,14 +246,12 @@ body {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 16px;
-  padding: 12px 14px;
+  padding: 11px 14px;
   color: #fff;
   cursor: pointer;
 }
 
-.mode-card:active {
-  transform: scale(0.98);
-}
+.mode-card:active { transform: scale(0.98); }
 
 .mode-icon {
   font-size: 1.7rem;
@@ -279,21 +263,35 @@ body {
   border-radius: 12px;
 }
 
-.mode-info {
-  flex: 1;
+.mode-info { flex: 1; }
+.mode-info h3 { font-size: 0.95rem; }
+.mode-info p { font-size: 0.74rem; color: #cbd5e1; }
+.play-arrow { font-size: 1.2rem; }
+
+/* Trophy Room */
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
 }
 
-.mode-info h3 {
-  font-size: 0.96rem;
-}
-
-.mode-info p {
+.ach-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 9px 10px;
   font-size: 0.75rem;
-  color: #cbd5e1;
+  color: #64748b;
 }
 
-.play-arrow {
-  font-size: 1.2rem;
+.ach-card.unlocked {
+  background: linear-gradient(135deg, rgba(250, 204, 21, 0.18), rgba(255, 115, 0, 0.14));
+  border-color: rgba(250, 204, 21, 0.5);
+  color: #fef08a;
+  font-weight: 700;
 }
 
 /* ACTION BATTLE ARENA */
@@ -325,10 +323,7 @@ body {
   align-items: flex-end;
 }
 
-.fighter-name {
-  font-size: 0.8rem;
-  font-weight: 800;
-}
+.fighter-name { font-size: 0.78rem; font-weight: 800; }
 
 .hp-bar {
   width: 100%;
@@ -347,10 +342,7 @@ body {
 .hp-fill.player { background: linear-gradient(90deg, #16a34a, #4ade80); }
 .hp-fill.boss { background: linear-gradient(90deg, #dc2626, #f97316); }
 
-.fighter-hud small {
-  font-size: 0.68rem;
-  color: #cbd5e1;
-}
+.fighter-hud small { font-size: 0.68rem; color: #cbd5e1; }
 
 .score-hud {
   text-align: center;
@@ -360,16 +352,8 @@ body {
   border-radius: 10px;
 }
 
-.score-val {
-  font-weight: 900;
-  font-size: 0.95rem;
-  color: #fbbf24;
-}
-
-.combo-val {
-  font-size: 0.68rem;
-  color: #fdba74;
-}
+.score-val { font-weight: 900; font-size: 0.95rem; color: #fbbf24; }
+.combo-val { font-size: 0.68rem; color: #fdba74; }
 
 #battle-canvas {
   width: 100%;
@@ -381,12 +365,12 @@ body {
   cursor: pointer;
 }
 
-/* Energy Bar */
+/* Energy Bar + Volcano ULT */
 .energy-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.78rem;
+  gap: 7px;
+  font-size: 0.76rem;
   color: #fde047;
 }
 
@@ -405,6 +389,25 @@ body {
   transition: width 0.15s linear;
 }
 
+.ult-btn {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #94a3b8;
+  padding: 4px 9px;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  cursor: not-allowed;
+}
+
+.ult-btn.ready {
+  background: linear-gradient(90deg, #ffbe0b, #ff0054);
+  border-color: #fef08a;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(255, 85, 0, 0.8);
+}
+
 /* 3 LIVE ACTION ATTACK BUTTONS */
 .combat-deck {
   display: grid;
@@ -417,48 +420,21 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 12px 6px;
+  padding: 11px 6px;
   border-radius: 14px;
   border: 1px solid rgba(255, 255, 255, 0.25);
   color: #fff;
   cursor: pointer;
-  transition: transform 0.08s;
 }
 
-.atk-btn:active {
-  transform: scale(0.93);
-}
+.atk-btn:active { transform: scale(0.93); }
+.atk-btn.fire { background: linear-gradient(160deg, #ff6b00, #d00000); }
+.atk-btn.puzzle { background: linear-gradient(160deg, #7c3aed, #4f46e5); }
+.atk-btn.meteor { background: linear-gradient(160deg, #ea580c, #b91c1c); border-color: #fde047; }
 
-.atk-btn.fire {
-  background: linear-gradient(160deg, #ff6b00, #d00000);
-  box-shadow: 0 4px 14px rgba(255, 70, 0, 0.45);
-}
-
-.atk-btn.puzzle {
-  background: linear-gradient(160deg, #7c3aed, #4f46e5);
-  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.4);
-}
-
-.atk-btn.meteor {
-  background: linear-gradient(160deg, #ea580c, #b91c1c);
-  border-color: #fde047;
-  box-shadow: 0 4px 16px rgba(250, 204, 21, 0.35);
-}
-
-.atk-icon {
-  font-size: 1.55rem;
-  margin-bottom: 2px;
-}
-
-.atk-name {
-  font-size: 0.82rem;
-  font-weight: 800;
-}
-
-.atk-btn small {
-  font-size: 0.65rem;
-  opacity: 0.9;
-}
+.atk-icon { font-size: 1.5rem; margin-bottom: 2px; }
+.atk-name { font-size: 0.8rem; font-weight: 800; }
+.atk-btn small { font-size: 0.64rem; opacity: 0.9; }
 
 .sub-actions {
   display: grid;
@@ -477,9 +453,7 @@ body {
   cursor: pointer;
 }
 
-.mini-btn:disabled {
-  opacity: 0.35;
-}
+.mini-btn:disabled { opacity: 0.35; }
 
 /* Pop-Up Puzzle & Quiz Panels */
 .action-panel {
@@ -509,15 +483,8 @@ body {
   cursor: pointer;
 }
 
-.panel-hint {
-  font-size: 0.82rem;
-  color: #fde68a;
-}
-
-.puzzle-grid {
-  display: grid;
-  gap: 8px;
-}
+.panel-hint { font-size: 0.82rem; color: #fde68a; }
+.puzzle-grid { display: grid; gap: 8px; }
 
 .rune-tile {
   aspect-ratio: 1;
@@ -532,18 +499,9 @@ body {
   cursor: pointer;
 }
 
-.rune-tile.lit {
-  background: linear-gradient(135deg, #ff7b00, #ff2a00);
-  border-color: #fde047;
-}
-
-.rune-tile.solved {
-  background: #16a34a;
-}
-
-.rune-tile.wrong {
-  background: #dc2626;
-}
+.rune-tile.lit { background: linear-gradient(135deg, #ff7b00, #ff2a00); border-color: #fde047; }
+.rune-tile.solved { background: #16a34a; }
+.rune-tile.wrong { background: #dc2626; }
 
 .timer-pill, .cat-badge {
   background: rgba(251, 146, 60, 0.22);
@@ -568,15 +526,8 @@ body {
   background: linear-gradient(90deg, #facc15, #f97316);
 }
 
-.question-text {
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.options-grid {
-  display: grid;
-  gap: 8px;
-}
+.question-text { font-size: 1rem; font-weight: 700; }
+.options-grid { display: grid; gap: 8px; }
 
 .option-btn {
   background: rgba(255, 255, 255, 0.1);
@@ -637,12 +588,5 @@ body {
   cursor: pointer;
 }
 
-.primary-btn {
-  background: linear-gradient(90deg, #ff6b00, #ff0044);
-  color: #fff;
-}
-
-.secondary-btn {
-  background: rgba(255, 255, 255, 0.14);
-  color: #fff;
-}
+.primary-btn { background: linear-gradient(90deg, #ff6b00, #ff0044); color: #fff; }
+.secondary-btn { background: rgba(255, 255, 255, 0.14); color: #fff; }
