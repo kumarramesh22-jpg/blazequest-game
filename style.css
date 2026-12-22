@@ -7,20 +7,32 @@
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: radial-gradient(circle at top, #1f1235 0%, #0d0917 100%);
+  background: radial-gradient(circle at top, #24103a 0%, #0b0714 100%);
   color: #ffffff;
   min-height: 100vh;
   display: flex;
   justify-content: center;
+  overflow-x: hidden;
+}
+
+#bg-embers {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
 }
 
 #app {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 520px;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  padding: 12px 16px 24px;
+  padding: 12px 16px 28px;
 }
 
 .hidden {
@@ -37,35 +49,56 @@ body {
 
 .brand {
   font-size: 1.25rem;
-  font-weight: 800;
-  background: linear-gradient(90deg, #ff9a00, #ff3c00);
+  font-weight: 900;
+  background: linear-gradient(90deg, #ffb703, #fb5607);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ver-tag {
+  font-size: 0.62rem;
+  background: linear-gradient(90deg, #ff7b00, #ff0055);
+  -webkit-text-fill-color: #fff;
+  padding: 2px 6px;
+  border-radius: 6px;
+  letter-spacing: 0.6px;
 }
 
 .top-controls {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+}
+
+.gem-pill {
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #7dd3fc;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
 }
 
 .badge {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   background: rgba(34, 197, 94, 0.2);
   color: #4ade80;
   border: 1px solid rgba(74, 222, 128, 0.4);
-  padding: 3px 8px;
+  padding: 3px 7px;
   border-radius: 999px;
 }
 
 .icon-btn {
   background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   color: #fff;
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 10px;
-  font-size: 1rem;
+  font-size: 0.95rem;
   cursor: pointer;
 }
 
@@ -73,7 +106,7 @@ body {
 .screen {
   display: none;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   flex: 1;
 }
 
@@ -81,63 +114,137 @@ body {
   display: flex;
 }
 
-/* Home Screen */
+/* Home Hero */
 .hero-card {
-  background: linear-gradient(145deg, rgba(255, 94, 0, 0.2), rgba(255, 0, 85, 0.12));
-  border: 1px solid rgba(255, 136, 0, 0.35);
+  background: linear-gradient(145deg, rgba(255, 94, 0, 0.24), rgba(168, 85, 247, 0.16));
+  border: 1px solid rgba(255, 145, 0, 0.45);
+  box-shadow: 0 10px 30px rgba(255, 85, 0, 0.15);
   border-radius: 20px;
-  padding: 22px 16px;
+  padding: 18px 14px;
   text-align: center;
 }
 
 .flame-emblem {
-  font-size: 2.5rem;
-  margin-bottom: 6px;
+  font-size: 2.3rem;
+  margin-bottom: 4px;
+  animation: floatPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes floatPulse {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.06); }
 }
 
 .hero-card h1 {
-  font-size: 2rem;
+  font-size: 1.9rem;
   letter-spacing: 0.5px;
 }
 
 .subtitle {
-  color: #ffd6a5;
-  font-size: 0.9rem;
-  margin: 6px 0 14px;
+  color: #fde68a;
+  font-size: 0.84rem;
+  margin: 4px 0 12px;
 }
 
 .stats-pill {
   display: inline-flex;
-  gap: 16px;
-  background: rgba(0, 0, 0, 0.35);
-  padding: 8px 16px;
+  gap: 12px;
+  background: rgba(0, 0, 0, 0.42);
+  padding: 7px 14px;
   border-radius: 999px;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
+}
+
+.section-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2px;
 }
 
 .section-label {
-  font-size: 0.95rem;
+  font-size: 0.84rem;
   color: #cbd5e1;
   text-transform: uppercase;
   letter-spacing: 0.8px;
-  margin-top: 4px;
 }
 
+.tiny-hint {
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+
+/* Hero Selector */
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.hero-tile {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 10px 6px;
+  text-align: center;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.2s;
+}
+
+.hero-tile.selected {
+  background: linear-gradient(160deg, rgba(255, 115, 0, 0.28), rgba(255, 0, 85, 0.18));
+  border-color: #fbbf24;
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.28);
+}
+
+.hero-tile.locked {
+  opacity: 0.78;
+}
+
+.hero-emoji {
+  font-size: 1.8rem;
+  margin-bottom: 4px;
+}
+
+.hero-tile h4 {
+  font-size: 0.78rem;
+  margin-bottom: 2px;
+}
+
+.hero-perk {
+  font-size: 0.65rem;
+  color: #cbd5e1;
+  line-height: 1.25;
+}
+
+.hero-cost {
+  margin-top: 5px;
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.2);
+  color: #7dd3fc;
+}
+
+/* Difficulty Cards */
 .mode-grid {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
 }
 
 .mode-card {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   text-align: left;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 16px;
-  padding: 14px;
+  padding: 12px 14px;
   color: #fff;
   cursor: pointer;
   transition: transform 0.15s, border-color 0.15s;
@@ -152,34 +259,66 @@ body {
 .mode-card.master:hover { border-color: #f97316; }
 
 .mode-icon {
-  font-size: 2rem;
-  width: 48px;
-  height: 48px;
+  font-size: 1.8rem;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.09);
   border-radius: 12px;
   flex-shrink: 0;
 }
 
+.mode-info {
+  flex: 1;
+}
+
 .mode-info h3 {
-  font-size: 1.05rem;
-  margin-bottom: 3px;
+  font-size: 0.98rem;
+  margin-bottom: 2px;
 }
 
 .mode-info p {
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   color: #94a3b8;
+}
+
+.play-arrow {
+  color: #fb923c;
+  font-size: 1rem;
+}
+
+/* Achievements */
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.ach-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 8px 10px;
+  font-size: 0.74rem;
+  color: #64748b;
+}
+
+.ach-card.unlocked {
+  background: rgba(250, 204, 21, 0.12);
+  border-color: rgba(250, 204, 21, 0.4);
+  color: #fef08a;
 }
 
 /* Arena */
 .arena-wrapper {
-  background: #140e24;
-  border: 1px solid rgba(255, 115, 0, 0.3);
+  background: rgba(20, 14, 36, 0.92);
+  border: 1px solid rgba(255, 115, 0, 0.35);
   border-radius: 18px;
   padding: 10px;
-  position: relative;
-  overflow: hidden;
 }
 
 .hud-row {
@@ -224,13 +363,13 @@ body {
 .hp-fill.boss { background: linear-gradient(90deg, #ef4444, #f97316); }
 
 .fighter-hud small {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   color: #cbd5e1;
 }
 
 .score-hud {
   text-align: center;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.08);
   padding: 4px 10px;
   border-radius: 10px;
 }
@@ -248,27 +387,57 @@ body {
 
 #battle-canvas {
   width: 100%;
-  height: 155px;
+  height: 150px;
   display: block;
   border-radius: 12px;
-  background: linear-gradient(180deg, #1b1130 0%, #2b1428 100%);
+  background: linear-gradient(180deg, #1b1130 0%, #321329 100%);
 }
 
 .battle-banner {
   margin-top: 8px;
   text-align: center;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 700;
   color: #fdba74;
-  background: rgba(255, 102, 0, 0.15);
+  background: rgba(255, 102, 0, 0.16);
   padding: 5px;
   border-radius: 8px;
 }
 
+/* Power-up Bar */
+.powerup-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.pu-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  padding: 7px 4px;
+  border-radius: 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pu-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pu-btn.active-glow {
+  border-color: #facc15;
+  background: rgba(250, 204, 21, 0.22);
+  color: #fef08a;
+}
+
 /* Action Panels */
 .action-panel {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 18px;
   padding: 14px;
   display: flex;
@@ -283,15 +452,21 @@ body {
 }
 
 .panel-header h3 {
-  font-size: 0.98rem;
+  font-size: 0.95rem;
 }
 
-.charge-pill, .timer-pill {
+.charge-pill, .timer-pill, .cat-badge {
   background: rgba(251, 146, 60, 0.2);
   color: #fdba74;
   padding: 4px 10px;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.cat-badge {
+  background: rgba(56, 189, 248, 0.2);
+  color: #7dd3fc;
 }
 
 .panel-hint {
@@ -303,19 +478,25 @@ body {
 .puzzle-grid {
   display: grid;
   gap: 8px;
-  margin-top: 4px;
+  margin-top: 2px;
 }
 
 .rune-tile {
   aspect-ratio: 1;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: rgba(255, 255, 255, 0.07);
-  font-size: 1.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 1.35rem;
+  font-weight: 800;
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: transform 0.12s, background 0.2s;
+  transition: transform 0.1s, background 0.18s;
+}
+
+.rune-tile:active {
+  transform: scale(0.95);
 }
 
 .rune-tile.lit {
@@ -353,7 +534,7 @@ body {
   font-size: 1.02rem;
   font-weight: 600;
   line-height: 1.4;
-  margin: 4px 0;
+  margin: 2px 0;
 }
 
 .options-grid {
@@ -385,7 +566,7 @@ body {
 
 /* Turn Result & Buttons */
 .turn-result-box {
-  background: rgba(255, 115, 0, 0.14);
+  background: rgba(255, 115, 0, 0.15);
   border: 1px solid rgba(255, 115, 0, 0.35);
   border-radius: 12px;
   padding: 12px;
@@ -410,6 +591,7 @@ body {
 .primary-btn {
   background: linear-gradient(90deg, #ff7b00, #ff2a00);
   color: #fff;
+  box-shadow: 0 4px 16px rgba(255, 85, 0, 0.35);
 }
 
 .secondary-btn {
@@ -421,7 +603,7 @@ body {
 .modal {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.8);
+  background: rgba(0, 0, 0, 0.82);
   display: grid;
   place-items: center;
   padding: 16px;
@@ -430,7 +612,7 @@ body {
 
 .modal-card {
   background: #1b1130;
-  border: 1px solid rgba(255, 136, 0, 0.45);
+  border: 1px solid rgba(255, 136, 0, 0.5);
   border-radius: 20px;
   padding: 24px 18px;
   width: 100%;
@@ -438,11 +620,21 @@ body {
   text-align: center;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .end-emoji {
   font-size: 3rem;
+}
+
+.reward-banner {
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #7dd3fc;
+  padding: 8px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
 }
 
 .modal-actions {
