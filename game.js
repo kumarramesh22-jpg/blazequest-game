@@ -5,124 +5,21 @@ const HEROES = [
   { id: "dragon", name: "Dragon Lord", avatar: "🐉", cost: 300, perk: "1.5× Dragon Inferno", baseDmg: 16 }
 ];
 
-// Bilingual Offline Question Bank (English + Telugu)
+// 6 Unlockable Trophy Room Medals
+const ACHIEVEMENTS = [
+  { id: "first_kill", icon: "💀", title: "First Monster Slain" },
+  { id: "kills_5", icon: "🔥", title: "5 Monsters Defeated" },
+  { id: "deflector", icon: "🛡️", title: "Mid-Air Orb Deflector" },
+  { id: "volcano", icon: "🌋", title: "Volcano Cataclysm" },
+  { id: "collector", icon: "🐉", title: "Fire Hero Collector" },
+  { id: "pvp_win", icon: "👑", title: "Family Duel Winner" }
+];
+
+// Paste your 105-question `const QUESTIONS = [ ... ];` array right here!
 const QUESTIONS = [
-  // JUNIOR (15)
   { mode: "junior", cat: "Space", q: "Which planet is known as the Red Planet?", te_q: "అరుణ గ్రహం అని ఏ గ్రహాన్ని పిలుస్తారు?", opts: ["Venus", "Mars", "Jupiter", "Saturn"], te_opts: ["శుక్రుడు", "అంగారకుడు (Mars)", "బృహస్పతి", "శని"], ans: 1 },
-  { mode: "junior", cat: "Animals", q: "How many legs does a spider have?", te_q: "సాలీడుకు ఎన్ని కాళ్లు ఉంటాయి?", opts: ["6", "8", "10", "4"], te_opts: ["6", "8", "10", "4"], ans: 1 },
-  { mode: "junior", cat: "India GK", q: "Which bird is the national bird of India?", te_q: "భారతదేశ జాతీయ పక్షి ఏది?", opts: ["Parrot", "Peacock", "Eagle", "Swan"], te_opts: ["చిలుక", "నెమలి", "గద్ద", "హంస"], ans: 1 },
-  { mode: "junior", cat: "Nature", q: "How many colors are in a rainbow?", te_q: "ఇంద్రధనస్సులో ఎన్ని రంగులు ఉంటాయి?", opts: ["5", "6", "7", "8"], te_opts: ["5", "6", "7", "8"], ans: 2 },
-  { mode: "junior", cat: "Math", q: "What is 7 × 8?", te_q: "7 × 8 ఎంత?", opts: ["54", "56", "64", "48"], te_opts: ["54", "56", "64", "48"], ans: 1 },
-  { mode: "junior", cat: "Space", q: "What is the closest star to Earth?", te_q: "భూమికి అత్యంత దగ్గరగా ఉన్న నక్షత్రం ఏది?", opts: ["Moon", "The Sun", "Polaris", "Mars"], te_opts: ["చంద్రుడు", "సూర్యుడు", "ధ్రువ నక్షత్రం", "అంగారకుడు"], ans: 1 },
-  { mode: "junior", cat: "Body", q: "What gas do humans breathe in to stay alive?", te_q: "మనుషులు జీవించడానికి పీల్చుకునే వాయువు ఏది?", opts: ["Oxygen", "Helium", "Carbon", "Neon"], te_opts: ["ఆక్సిజన్", "హీలియం", "కార్బన్", "నియాన్"], ans: 0 },
-  { mode: "junior", cat: "Math", q: "Which shape has 3 sides?", te_q: "3 భుజాలు కలిగిన ఆకారం ఏది?", opts: ["Square", "Circle", "Triangle", "Rectangle"], te_opts: ["చతురస్రం", "వృత్తం", "త్రిభుజం", "దీర్ఘచతురస్రం"], ans: 2 },
-  { mode: "junior", cat: "India GK", q: "Which festival is known as the Festival of Lights?", te_q: "దీపాల పండుగ అని దేనిని పిలుస్తారు?", opts: ["Holi", "Diwali", "Sankranti", "Ugadi"], te_opts: ["హోలీ", "దీపావళి", "సంక్రాంతి", "ఉగాది"], ans: 1 },
-  { mode: "junior", cat: "Animals", q: "Which is the largest land animal on Earth?", te_q: "భూమిపై అతిపెద్ద జంతువు ఏది?", opts: ["Lion", "Giraffe", "Elephant", "Rhino"], te_opts: ["సింహం", "జిరాఫీ", "ఏనుగు", "ఖడ్గమృగం"], ans: 2 },
-  { mode: "junior", cat: "Animals", q: "What is the baby of a frog called?", te_q: "కప్ప పిల్లని ఏమని పిలుస్తారు?", opts: ["Kitten", "Tadpole", "Cub", "Calf"], te_opts: ["పిల్లిపిల్ల", "టాడ్‌పోల్ (Tadpole)", "సింహం పిల్ల", "దూడ"], ans: 1 },
-  { mode: "junior", cat: "Nature", q: "What freezes to become ice?", te_q: "ఏది గడ్డకట్టి మంచు (Ice) గా మారుతుంది?", opts: ["Milk", "Water", "Oil", "Juice"], te_opts: ["పాలు", "నీరు", "నూనె", "రసం"], ans: 1 },
-  { mode: "junior", cat: "Animals", q: "Which animal is called the Ship of the Desert?", te_q: "ఎడారి ఓడ అని ఏ జంతువును పిలుస్తారు?", opts: ["Horse", "Camel", "Elephant", "Donkey"], te_opts: ["గుర్రం", "ఒంటె", "ఏనుగు", "గాడిద"], ans: 1 },
-  { mode: "junior", cat: "India GK", q: "Which is the national animal of India?", te_q: "భారతదేశ జాతీయ జంతువు ఏది?", opts: ["Lion", "Royal Bengal Tiger", "Elephant", "Leopard"], te_opts: ["సింహం", "పులి (Bengal Tiger)", "ఏనుగు", "చిరుత"], ans: 1 },
-  { mode: "junior", cat: "Nature", q: "Which part of a plant grows under the ground?", te_q: "మొక్కలో భూమి లోపల పెరిగే భాగం ఏది?", opts: ["Leaf", "Flower", "Root", "Stem"], te_opts: ["ఆకు", "పువ్వు", "వేరు (Root)", "కాండం"], ans: 2 },
-
-  // EXPLORER (15)
   { mode: "explorer", cat: "Space", q: "Which Indian mission landed near the Moon's south pole?", te_q: "చంద్రుని దక్షిణ ధ్రువం వద్ద దిగిన భారత అంతరిక్ష నౌక ఏది?", opts: ["Mangalyaan", "Chandrayaan-3", "Aditya-L1", "Gaganyaan"], te_opts: ["మంగళయాన్", "చంద్రయాన్-3", "ఆదిత్య-L1", "గగన్‌యాన్"], ans: 1 },
-  { mode: "explorer", cat: "Telangana GK", q: "Which historic temple is located in Hanamkonda?", te_q: "హనుమకొండలో ఉన్న చారిత్రాత్మక ఆలయం ఏది?", opts: ["Golconda", "Thousand Pillar Temple", "Charminar", "Lepakshi"], te_opts: ["గోల్కొండ", "వెయ్యి స్తంభాల గుడి", "చార్మినార్", "లేపాక్షి"], ans: 1 },
-  { mode: "explorer", cat: "Chemistry", q: "What is the chemical symbol for Gold?", te_q: "బంగారం యొక్క రసాయన సంకేతం ఏమిటి?", opts: ["Go", "Gd", "Au", "Ag"], te_opts: ["Go", "Gd", "Au", "Ag"], ans: 2 },
-  { mode: "explorer", cat: "Biology", q: "Which organ pumps blood in the human body?", te_q: "మానవ శరీరంలో రక్తాన్ని పంప్ చేసే అవయవం ఏది?", opts: ["Lungs", "Brain", "Heart", "Liver"], te_opts: ["ఊపిరితిత్తులు", "మెదడు", "గుండె", "కాలేయం"], ans: 2 },
-  { mode: "explorer", cat: "History", q: "Who is known as the Missile Man of India?", te_q: "భారత క్షిపణి పితామహుడు అని ఎవరిని పిలుస్తారు?", opts: ["C.V. Raman", "Homi Bhabha", "Dr. A.P.J. Abdul Kalam", "Vikram Sarabhai"], te_opts: ["సి.వి. రామన్", "హోమీ భాభా", "డా. ఏ.పీ.జే. అబ్దుల్ కలాం", "విక్రమ్ సారాభాయ్"], ans: 2 },
-  { mode: "explorer", cat: "Science", q: "What is the hardest natural substance on Earth?", te_q: "భూమిపై అత్యంత కఠినమైన సహజ పదార్థం ఏది?", opts: ["Iron", "Diamond", "Quartz", "Granite"], te_opts: ["ఇనుము", "వజ్రం (Diamond)", "క్వార్ట్జ్", "గ్రానైట్"], ans: 1 },
-  { mode: "explorer", cat: "Geography", q: "Which is the longest river in the world?", te_q: "ప్రపంచంలో అత్యంత పొడవైన నది ఏది?", opts: ["Amazon", "Nile", "Ganga", "Godavari"], te_opts: ["అమెజాన్", "నైలు నది", "గంగా", "గోదావరి"], ans: 1 },
-  { mode: "explorer", cat: "Health", q: "Which vitamin do we get mainly from sunlight?", te_q: "సూర్యరశ్మి నుండి మనకు ప్రధానంగా లభించే విటమిన్ ఏది?", opts: ["Vitamin A", "Vitamin B12", "Vitamin C", "Vitamin D"], te_opts: ["విటమిన్ A", "విటమిన్ B12", "విటమిన్ C", "విటమిన్ D"], ans: 3 },
-  { mode: "explorer", cat: "Tech", q: "What does CPU stand for in a computer?", te_q: "కంప్యూటర్‌లో CPU పూర్తి రూపం ఏమిటి?", opts: ["Central Processing Unit", "Core Power Unit", "Computer Program Utility", "Central Panel Unit"], te_opts: ["సెంట్రల్ ప్రాసెసింగ్ యూనిట్", "కోర్ పవర్ యూనిట్", "కంప్యూటర్ ప్రోగ్రామ్ యుటిలిటీ", "సెంట్రల్ ప్యానెల్ యూనిట్"], ans: 0 },
-  { mode: "explorer", cat: "Geography", q: "Which is the largest ocean on Earth?", te_q: "భూమిపై అతిపెద్ద మహాసముద్రం ఏది?", opts: ["Atlantic", "Indian", "Arctic", "Pacific"], te_opts: ["అట్లాంటిక్", "హిందూ మహాసముద్రం", "ఆర్కిటిక్", "పసిఫిక్ మహాసముద్రం"], ans: 3 },
-  { mode: "explorer", cat: "Telangana GK", q: "Which lake in Warangal is famous for Kakatiya heritage?", te_q: "కాకతీయ వారసత్వానికి ప్రసిద్ధి చెందిన వరంగల్ సరస్సు ఏది?", opts: ["Hussain Sagar", "Ramappa Lake", "Pakhal Lake", "Osman Sagar"], te_opts: ["హుస్సేన్ సాగర్", "రామప్ప సరస్సు", "పాకాల సరస్సు", "ఉస్మాన్ సాగర్"], ans: 2 },
-  { mode: "explorer", cat: "Space", q: "Which planet has the most prominent ring system?", te_q: "అత్యంత స్పష్టమైన వలయాలు కలిగిన గ్రహం ఏది?", opts: ["Mars", "Uranus", "Saturn", "Neptune"], te_opts: ["అంగారకుడు", "యురేనస్", "శని (Saturn)", "నెప్ట్యూన్"], ans: 2 },
-  { mode: "explorer", cat: "Science", q: "Which gas do plants absorb from the air?", te_q: "మొక్కలు గాలి నుండి పీల్చుకునే వాయువు ఏది?", opts: ["Oxygen", "Nitrogen", "Carbon Dioxide", "Hydrogen"], te_opts: ["ఆక్సిజన్", "నైట్రోజన్", "కార్బన్ డయాక్సైడ్", "హైడ్రోజన్"], ans: 2 },
-  { mode: "explorer", cat: "Physics", q: "What is the speed of light approximately?", te_q: "కాంతి వేగం సుమారుగా ఎంత?", opts: ["300,000 km/s", "150,000 km/s", "3,000 km/s", "30,000 km/s"], te_opts: ["3,00,000 కి.మీ/సె", "1,50,000 కి.మీ/సె", "3,000 కి.మీ/సె", "30,000 కి.మీ/సె"], ans: 0 },
-  { mode: "explorer", cat: "India GK", q: "Who wrote the Indian National Anthem?", te_q: "భారత జాతీయ గీతాన్ని రచించింది ఎవరు?", opts: ["Bankim Chandra", "Rabindranath Tagore", "Sarojini Naidu", "Subramania Bharati"], te_opts: ["బంకించంద్ర ఛటర్జీ", "రవీంద్రనాథ్ ఠాగూర్", "సరోజినీ నాయుడు", "సుబ్రహ్మణ్య భారతి"], ans: 1 },
-
-  // MASTER (15)
-  { mode: "master", cat: "Biology", q: "What is the powerhouse of a biological cell?", te_q: "కణశక్తి భాండాగారం అని దేనిని పిలుస్తారు?", opts: ["Nucleus", "Ribosome", "Mitochondria", "Cytoplasm"], te_opts: ["కేంద్రకం", "రైబోజోమ్", "మైటోకాండ్రియా", "సైటోప్లాజమ్"], ans: 2 },
-  { mode: "master", cat: "Space", q: "In which year did India launch its first satellite, Aryabhata?", te_q: "భారతదేశం తన మొదటి ఉపగ్రహం ఆర్యభట్టను ఏ సంవత్సరంలో ప్రయోగించింది?", opts: ["1969", "1975", "1984", "1991"], te_opts: ["1969", "1975", "1984", "1991"], ans: 1 },
-  { mode: "master", cat: "Physics", q: "What is the SI unit of electrical resistance?", te_q: "విద్యుత్ నిరోధం యొక్క SI ప్రమాణం ఏమిటి?", opts: ["Volt", "Ampere", "Ohm", "Watt"], te_opts: ["వోల్ట్", "ఆంపియర్", "ఓమ్ (Ohm)", "వాట్"], ans: 2 },
-  { mode: "master", cat: "Chemistry", q: "Which metal remains liquid at room temperature?", te_q: "గది ఉష్ణోగ్రత వద్ద ద్రవ రూపంలో ఉండే లోహం ఏది?", opts: ["Gallium", "Mercury", "Sodium", "Lead"], te_opts: ["గాలియం", "పాదరసం (Mercury)", "సోడియం", "సీసం"], ans: 1 },
-  { mode: "master", cat: "Anatomy", q: "How many bones are in an adult human body?", te_q: "వయోజన మానవ శరీరంలో ఎన్ని ఎముకలు ఉంటాయి?", opts: ["196", "206", "216", "226"], te_opts: ["196", "206", "216", "226"], ans: 1 },
-  { mode: "master", cat: "History", q: "Who was the first Indian to win a Nobel Prize?", te_q: "నోబెల్ బహుమతి గెలుచుకున్న మొదటి భారతీయుడు ఎవరు?", opts: ["C.V. Raman", "Rabindranath Tagore", "Amartya Sen", "Mother Teresa"], te_opts: ["సి.వి. రామన్", "రవీంద్రనాథ్ ఠాగూర్", "అమర్త్య సేన్", "మదర్ థెరిసా"], ans: 1 },
-  { mode: "master", cat: "Math History", q: "Which Indian mathematician formalized zero as a number?", te_q: "సున్నాను ఒక సంఖ్యగా నియమబద్ధం చేసిన భారతీయ గణిత శాస్త్రవేత్త ఎవరు?", opts: ["Brahmagupta", "Bhaskara II", "Panini", "Charaka"], te_opts: ["బ్రహ్మగుప్తుడు", "భాస్కరాచార్య II", "పాణిని", "చరకుడు"], ans: 0 },
-  { mode: "master", cat: "Physics", q: "Which phenomenon causes the sky to appear blue?", te_q: "ఆకాశం నీలం రంగులో కనిపించడానికి కారణమైన దృగ్విషయం ఏది?", opts: ["Refraction", "Rayleigh Scattering", "Diffraction", "Reflection"], te_opts: ["వక్రీభవనం", "రాలీ పరిక్షేపణం", "వివర్తనం", "పరావర్తనం"], ans: 1 },
-  { mode: "master", cat: "Earth", q: "Which atmospheric layer contains the ozone layer?", te_q: "ఓజోన్ పొర వాతావరణంలోని ఏ పొరలో ఉంది?", opts: ["Troposphere", "Stratosphere", "Mesosphere", "Thermosphere"], te_opts: ["ట్రోపోస్పియర్", "స్ట్రాటోస్పియర్", "మెసోస్పియర్", "థర్మోస్పియర్"], ans: 1 },
-  { mode: "master", cat: "Logic", q: "If 3 cats catch 3 mice in 3 minutes, how long for 100 cats to catch 100 mice?", te_q: "3 పిల్లులు 3 ఎలుకలను 3 నిమిషాల్లో పడితే, 100 పిల్లులు 100 ఎలుకలను పట్టడానికి ఎంత సమయం పడుతుంది?", opts: ["100 mins", "3 mins", "30 mins", "1 min"], te_opts: ["100 నిమిషాలు", "3 నిమిషాలు", "30 నిమిషాలు", "1 నిమిషం"], ans: 1 },
-  { mode: "master", cat: "Chemistry", q: "What is the pH value of pure neutral water?", te_q: "స్వచ్ఛమైన తటస్థ నీటి pH విలువ ఎంత?", opts: ["5", "7", "9", "11"], te_opts: ["5", "7", "9", "11"], ans: 1 },
-  { mode: "master", cat: "Biology", q: "What is the rarest human blood type?", te_q: "అత్యంత అరుదైన మానవ రక్త వర్గం ఏది?", opts: ["O-negative", "B-negative", "AB-negative", "A-positive"], te_opts: ["O-నెగటివ్", "B-నెగటివ్", "AB-నెగటివ్", "A-పాజిటివ్"], ans: 2 },
-  { mode: "master", cat: "Physics", q: "Who discovered the universal law of gravitation?", te_q: "విశ్వ గురుత్వాకర్షణ నియమాన్ని కనుగొన్నది ఎవరు?", opts: ["Albert Einstein", "Galileo Galilei", "Isaac Newton", "Stephen Hawking"], te_opts: ["ఆల్బర్ట్ ఐన్‌స్టీన్", "గెలీలియో గెలీలీ", "ఐజాక్ న్యూటన్", "స్టీఫెన్ హాకింగ్"], ans: 2 },
-  { mode: "master", cat: "Chemistry", q: "Which element has the atomic number 1?", te_q: "పరమాణు సంఖ్య 1 కలిగిన మూలకం ఏది?", opts: ["Helium", "Oxygen", "Hydrogen", "Carbon"], te_opts: ["హీలియం", "ఆక్సిజన్", "హైడ్రోజన్", "కార్బన్"], ans: 2 },
-  { mode: "master", cat: "World GK", q: "Which country is known as the Land of the Rising Sun?", te_q: "ఉదయించే సూర్యుని దేశం అని ఏ దేశాన్ని పిలుస్తారు?", opts: ["China", "South Korea", "Japan", "Thailand"], te_opts: ["చైనా", "దక్షిణ కొరియా", "జపాన్", "థాయిలాండ్"], ans: 2 } ,
-    // EXTRA JUNIOR (20)
-  { mode: "junior", cat: "Food", q: "Which fruit keeps the doctor away if eaten daily?", te_q: "రోజూ తింటే డాక్టర్ అవసరం రాని పండు ఏది?", opts: ["Banana", "Apple", "Grapes", "Mango"], te_opts: ["అరటిపండు", "ఆపిల్", "ద్రాక్ష", "మామిడి"], ans: 1 },
-  { mode: "junior", cat: "Space", q: "Which object shines in the night sky and orbits Earth?", te_q: "రాత్రి ఆకాశంలో మెరుస్తూ భూమి చుట్టూ తిరిగేది ఏది?", opts: ["Mars", "The Moon", "Venus", "Comet"], te_opts: ["అంగారకుడు", "చంద్రుడు", "శుక్రుడు", "తోకచుక్క"], ans: 1 },
-  { mode: "junior", cat: "Animals", q: "Which is the tallest animal on Earth?", te_q: "భూమిపై అత్యంత పొడవైన జంతువు ఏది?", opts: ["Elephant", "Giraffe", "Camel", "Bear"], te_opts: ["ఏనుగు", "జిరాఫీ", "ఒంటె", "ఎలుగుబంటి"], ans: 1 },
-  { mode: "junior", cat: "Math", q: "How many days are there in a leap year?", te_q: "లీప్ సంవత్సరంలో ఎన్ని రోజులు ఉంటాయి?", opts: ["364", "365", "366", "360"], te_opts: ["364", "365", "366", "360"], ans: 2 },
-  { mode: "junior", cat: "India GK", q: "What is the capital city of India?", te_q: "భారతదేశ రాజధాని నగరం ఏది?", opts: ["Mumbai", "New Delhi", "Hyderabad", "Chennai"], te_opts: ["ముంబై", "న్యూఢిల్లీ", "హైదరాబాద్", "చెన్నై"], ans: 1 },
-  { mode: "junior", cat: "Nature", q: "Which insect makes honey?", te_q: "తేనెను తయారు చేసే కీటకం ఏది?", opts: ["Ant", "Butterfly", "Honeybee", "Beetle"], te_opts: ["చీమ", "సీతాకోకచిలుక", "తేనెటీగ", "పేడపురుగు"], ans: 2 },
-  { mode: "junior", cat: "Body", q: "Which organ helps us see the world around us?", te_q: "చుట్టూ ఉన్న ప్రపంచాన్ని చూడటానికి సహాయపడే అవయవం ఏది?", opts: ["Ears", "Eyes", "Nose", "Hands"], te_opts: ["చెవులు", "కళ్లు", "ముక్కు", "చేతులు"], ans: 1 },
-  { mode: "junior", cat: "Math", q: "What is 15 + 25?", te_q: "15 + 25 ఎంత?", opts: ["30", "35", "40", "45"], te_opts: ["30", "35", "40", "45"], ans: 2 },
-  { mode: "junior", cat: "Animals", q: "Which animal is known as the King of the Jungle?", te_q: "అడవికి రాజు అని ఏ జంతువును పిలుస్తారు?", opts: ["Tiger", "Lion", "Elephant", "Wolf"], te_opts: ["పులి", "సింహం", "ఏనుగు", "తోడేలు"], ans: 1 },
-  { mode: "junior", cat: "Space", q: "How many planets are in our Solar System?", te_q: "మన సౌర కుటుంబంలో ఎన్ని గ్రహాలు ఉన్నాయి?", opts: ["7", "8", "9", "10"], te_opts: ["7", "8", "9", "10"], ans: 1 },
-  { mode: "junior", cat: "India GK", q: "Which is the national flower of India?", te_q: "భారతదేశ జాతీయ పుష్పం ఏది?", opts: ["Rose", "Lotus", "Jasmine", "Sunflower"], te_opts: ["గులాబీ", "తామరపువ్వు (Lotus)", "మల్లెపువ్వు", "పొద్దుతిరుగుడు"], ans: 1 },
-  { mode: "junior", cat: "Nature", q: "What color is chlorophyll in green leaves?", te_q: "పచ్చని ఆకులలో ఉండే క్లోరోఫిల్ ఏ రంగులో ఉంటుంది?", opts: ["Red", "Yellow", "Green", "Blue"], te_opts: ["ఎరుపు", "పసుపు", "ఆకుపచ్చ (Green)", "నీలం"], ans: 2 },
-  { mode: "junior", cat: "Math", q: "How many minutes are in one hour?", te_q: "ఒక గంటలో ఎన్ని నిమిషాలు ఉంటాయి?", opts: ["30", "45", "60", "100"], te_opts: ["30", "45", "60", "100"], ans: 2 },
-  { mode: "junior", cat: "Animals", q: "Which bird cannot fly but can swim very well?", te_q: "ఎగరలేని కానీ బాగా ఈదగల పక్షి ఏది?", opts: ["Eagle", "Penguin", "Crow", "Pigeon"], te_opts: ["గద్ద", "పెంగ్విన్", "కాకి", "పావురం"], ans: 1 },
-  { mode: "junior", cat: "Science", q: "Which sense organ helps us hear sounds?", te_q: "శబ్దాలను వినడానికి సహాయపడే జ్ఞానేంద్రియం ఏది?", opts: ["Eyes", "Ears", "Skin", "Tongue"], te_opts: ["కళ్లు", "చెవులు", "చర్మం", "నాలుక"], ans: 1 },
-  { mode: "junior", cat: "India GK", q: "Which color is at the top of the Indian National Flag?", te_q: "భారత జాతీయ జెండాలో పైన ఉండే రంగు ఏది?", opts: ["Green", "White", "Saffron", "Blue"], te_opts: ["ఆకుపచ్చ", "తెలుపు", "కాషాయం (Saffron)", "నీలం"], ans: 2 },
-  { mode: "junior", cat: "Math", q: "What is 100 minus 37?", te_q: "100 నుండి 37 తీసివేస్తే ఎంత?", opts: ["63", "73", "67", "53"], te_opts: ["63", "73", "67", "53"], ans: 0 },
-  { mode: "junior", cat: "Animals", q: "Which sea creature has 8 arms?", te_q: "8 చేతులు కలిగిన సముద్ర జీవి ఏది?", opts: ["Shark", "Octopus", "Dolphin", "Whale"], te_opts: ["సొరచేప", "ఆక్టోపస్", "డాల్ఫిన్", "తిమింగలం"], ans: 1 },
-  { mode: "junior", cat: "Nature", q: "Where does rain come from?", te_q: "వర్షం ఎక్కడి నుండి కురుస్తుంది?", opts: ["Mountains", "Clouds", "Trees", "Rocks"], te_opts: ["పర్వతాలు", "మేఘాలు (Clouds)", "చెట్లు", "రాళ్లు"], ans: 1 },
-  { mode: "junior", cat: "Body", q: "How many teeth does an adult human normally have?", te_q: "వయోజన మానవునికి సాధారణంగా ఎన్ని దంతాలు ఉంటాయి?", opts: ["20", "28", "32", "36"], te_opts: ["20", "28", "32", "36"], ans: 2 },
-
-  // EXTRA EXPLORER (20)
-  { mode: "explorer", cat: "Telangana GK", q: "Which UNESCO World Heritage temple is near Warangal?", te_q: "వరంగల్ సమీపంలో ఉన్న యునెస్కో ప్రపంచ వారసత్వ ఆలయం ఏది?", opts: ["Yadadri", "Ramappa Temple", "Bhadrachalam", "Vemulawada"], te_opts: ["యాదాద్రి", "రామప్ప దేవాలయం", "భద్రాచలం", "వేములవాడ"], ans: 1 },
-  { mode: "explorer", cat: "India GK", q: "Which city is known as the Pearl City of India?", te_q: "ముత్యాల నగరం (Pearl City) అని ఏ నగరాన్ని పిలుస్తారు?", opts: ["Jaipur", "Hyderabad", "Mumbai", "Kochi"], te_opts: ["జైపూర్", "హైదరాబాద్", "ముంబై", "కొచ్చి"], ans: 1 },
-  { mode: "explorer", cat: "Science", q: "What is the boiling point of water at sea level?", te_q: "సముద్ర మట్టం వద్ద నీటి మరిగే ఉష్ణోగ్రత ఎంత?", opts: ["50°C", "90°C", "100°C", "120°C"], te_opts: ["50°C", "90°C", "100°C", "120°C"], ans: 2 },
-  { mode: "explorer", cat: "Space", q: "Which planet is the largest in our Solar System?", te_q: "మన సౌర కుటుంబంలో అతిపెద్ద గ్రహం ఏది?", opts: ["Saturn", "Jupiter", "Neptune", "Earth"], te_opts: ["శని", "బృహస్పతి (Jupiter)", "నెప్ట్యూన్", "భూమి"], ans: 1 },
-  { mode: "explorer", cat: "Inventions", q: "Who invented the telephone?", te_q: "టెలిఫోన్‌ను కనుగొన్నది ఎవరు?", opts: ["Thomas Edison", "Alexander Graham Bell", "Nikola Tesla", "Guglielmo Marconi"], te_opts: ["థామస్ ఎడిసన్", "అలెగ్జాండర్ గ్రాహం బెల్", "నికోలా టెస్లా", "మార్కోని"], ans: 1 },
-  { mode: "explorer", cat: "Geography", q: "Which is the highest mountain peak in the world?", te_q: "ప్రపంచంలో అత్యంత ఎత్తైన పర్వత శిఖరం ఏది?", opts: ["K2", "Mount Everest", "Kangchenjunga", "Kilimanjaro"], te_opts: ["K2", "మౌంట్ ఎవరెస్ట్", "కాంచనజంగా", "కిలిమంజారో"], ans: 1 },
-  { mode: "explorer", cat: "Biology", q: "Which part of the human eye controls the amount of light entering?", te_q: "కంటిలోకి ప్రవేశించే కాంతిని నియంత్రించే భాగం ఏది?", opts: ["Retina", "Iris", "Cornea", "Optic Nerve"], te_opts: ["రెటీనా", "ఐరిస్ (Iris)", "కార్నియా", "ఆప్టిక్ నరాల"], ans: 1 },
-  { mode: "explorer", cat: "India GK", q: "Which river is known as Dakshina Ganga?", te_q: "దక్షిణ గంగ అని ఏ నదిని పిలుస్తారు?", opts: ["Krishna", "Godavari", "Kaveri", "Tungabhadra"], te_opts: ["కృష్ణా", "గోదావరి", "కావేరి", "తుంగభద్ర"], ans: 1 },
-  { mode: "explorer", cat: "Tech", q: "What does WWW stand for in a website address?", te_q: "వెబ్‌సైట్ చిరునామాలో WWW పూర్తి రూపం ఏమిటి?", opts: ["World Wide Web", "World Web Window", "Wide World Wire", "Web World Work"], te_opts: ["వరల్డ్ వైడ్ వెబ్", "వరల్డ్ వెబ్ విండో", "వైడ్ వరల్డ్ వైర్", "వెబ్ వరల్డ్ వర్క్"], ans: 0 },
-  { mode: "explorer", cat: "Chemistry", q: "Which gas makes up about 78% of Earth's atmosphere?", te_q: "భూమి వాతావరణంలో సుమారు 78% ఉండే వాయువు ఏది?", opts: ["Oxygen", "Nitrogen", "Carbon Dioxide", "Argon"], te_opts: ["ఆక్సిజన్", "నైట్రోజన్", "కార్బన్ డయాక్సైడ్", "ఆర్గాన్"], ans: 1 },
-  { mode: "explorer", cat: "History", q: "In which year did India gain independence?", te_q: "భారతదేశానికి ఏ సంవత్సరంలో స్వాతంత్ర్యం వచ్చింది?", opts: ["1942", "1945", "1947", "1950"], te_opts: ["1942", "1945", "1947", "1950"], ans: 2 },
-  { mode: "explorer", cat: "Geography", q: "How many continents are there on Earth?", te_q: "భూమిపై ఎన్ని ఖండాలు ఉన్నాయి?", opts: ["5", "6", "7", "8"], te_opts: ["5", "6", "7", "8"], ans: 2 },
-  { mode: "explorer", cat: "Science", q: "Which instrument is used to measure temperature?", te_q: "ఉష్ణోగ్రతను కొలవడానికి ఉపయోగించే పరికరం ఏది?", opts: ["Barometer", "Thermometer", "Speedometer", "Voltmeter"], te_opts: ["బారోమీటర్", "థర్మామీటర్", "స్పీడోమీటర్", "వోల్ట్‌మీటర్"], ans: 1 },
-  { mode: "explorer", cat: "Sports", q: "How many players are on a standard cricket team on the field?", te_q: "క్రికెట్ జట్టులో మైదానంలో ఆడే ఆటగాళ్ల సంఖ్య ఎంత?", opts: ["9", "10", "11", "12"], te_opts: ["9", "10", "11", "12"], ans: 2 },
-  { mode: "explorer", cat: "India GK", q: "Who is known as the Iron Man of India?", te_q: "భారత ఉక్కు మనిషి (Iron Man) అని ఎవరిని పిలుస్తారు?", opts: ["Jawaharlal Nehru", "Sardar Vallabhbhai Patel", "Subhas Chandra Bose", "Bhagat Singh"], te_opts: ["జవహర్‌లాల్ నెహ్రూ", "సర్దార్ వల్లభాయ్ పటేల్", "సుభాష్ చంద్రబోస్", "భగత్ సింగ్"], ans: 1 },
-  { mode: "explorer", cat: "Space", q: "What is the name of India's first solar observatory mission?", te_q: "సూర్యునిపై పరిశోధన కోసం భారత్ పంపిన మొదటి ఉపగ్రహం ఏది?", opts: ["Chandrayaan-2", "Aditya-L1", "Mangalyaan", "Astrosat"], te_opts: ["చంద్రయాన్-2", "ఆదిత్య-L1", "మంగళయాన్", "ఆస్ట్రోశాట్"], ans: 1 },
-  { mode: "explorer", cat: "Biology", q: "Which blood cells help fight infections in our body?", te_q: "శరీరంలో ఇన్ఫెక్షన్లతో పోరాడటానికి సహాయపడే రక్త కణాలు ఏవి?", opts: ["Red Blood Cells", "White Blood Cells", "Platelets", "Plasma"], te_opts: ["ఎర్ర రక్త కణాలు", "తెల్ల రక్త కణాలు (WBC)", "ప్లేట్‌లెట్స్", "ప్లాస్మా"], ans: 1 },
-  { mode: "explorer", cat: "Geography", q: "Which is the largest desert in the world?", te_q: "ప్రపంచంలో అతిపెద్ద ఎడారి ఏది?", opts: ["Thar Desert", "Gobi Desert", "Sahara Desert", "Kalahari"], te_opts: ["థార్ ఎడారి", "గోబీ ఎడారి", "సహారా ఎడారి", "కలహారి"], ans: 2 },
-  { mode: "explorer", cat: "Physics", q: "What force pulls objects toward the center of the Earth?", te_q: "వస్తువులను భూమి కేంద్రం వైపు ఆకర్షించే శక్తి ఏది?", opts: ["Magnetism", "Friction", "Gravity", "Tension"], te_opts: ["అయస్కాంత శక్తి", "ఘర్షణ", "గురుత్వాకర్షణ (Gravity)", "తన్యత"], ans: 2 },
-  { mode: "explorer", cat: "India GK", q: "Where is the Statue of Unity located?", te_q: "స్టాచ్యూ ఆఫ్ యూనిటీ (Statue of Unity) ఏ రాష్ట్రంలో ఉంది?", opts: ["Maharashtra", "Gujarat", "Rajasthan", "Madhya Pradesh"], te_opts: ["మహారాష్ట్ర", "గుజరాత్", "రాజస్థాన్", "మధ్యప్రదేశ్"], ans: 1 },
-
-  // EXTRA MASTER (20)
-  { mode: "master", cat: "Physics", q: "What is the unit of frequency?", te_q: "పౌనఃపున్యం (Frequency) యొక్క ప్రమాణం ఏమిటి?", opts: ["Joule", "Hertz", "Pascal", "Newton"], te_opts: ["జౌల్", "హెర్ట్జ్ (Hertz)", "పాస్కల్", "న్యూటన్"], ans: 1 },
-  { mode: "master", cat: "Chemistry", q: "What is the chemical formula of table salt?", te_q: "సాధారణ ఉప్పు (Table Salt) యొక్క రసాయన ఫార్ములా ఏమిటి?", opts: ["KCl", "NaCl", "CaCO3", "H2SO4"], te_opts: ["KCl", "NaCl", "CaCO3", "H2SO4"], ans: 1 },
-  { mode: "master", cat: "Biology", q: "Which vitamin is essential for blood clotting?", te_q: "రక్తం గడ్డకట్టడానికి అవసరమైన విటమిన్ ఏది?", opts: ["Vitamin A", "Vitamin C", "Vitamin E", "Vitamin K"], te_opts: ["విటమిన్ A", "విటమిన్ C", "విటమిన్ E", "విటమిన్ K"], ans: 3 },
-  { mode: "master", cat: "Science History", q: "Which Indian physicist won the Nobel Prize for the scattering of light?", te_q: "కాంతి పరిక్షేపణంపై పరిశోధనకు నోబెల్ బహుమతి పొందిన భారతీయ శాస్త్రవేత్త ఎవరు?", opts: ["S.N. Bose", "C.V. Raman", "Homi Bhabha", "Meghnad Saha"], te_opts: ["ఎస్.ఎన్. బోస్", "సి.వి. రామన్", "హోమీ భాభా", "మేఘనాద్ సాహా"], ans: 1 },
-  { mode: "master", cat: "Space", q: "Which planet rotates on its side at nearly a 98-degree tilt?", te_q: "దాదాపు 98 డిగ్రీల వంపుతో పక్కకు తిరిగే గ్రహం ఏది?", opts: ["Neptune", "Uranus", "Saturn", "Mercury"], te_opts: ["నెప్ట్యూన్", "యురేనస్", "శని", "బుధుడు"], ans: 1 },
-  { mode: "master", cat: "Logic", q: "What comes next in the sequence: 2, 6, 12, 20, 30, ...?", te_q: "ఈ శ్రేణిలో తర్వాత వచ్చే సంఖ్య ఏది: 2, 6, 12, 20, 30, ...?", opts: ["36", "40", "42", "44"], te_opts: ["36", "40", "42", "44"], ans: 2 },
-  { mode: "master", cat: "Anatomy", q: "Which is the largest gland in the human body?", te_q: "మానవ శరీరంలో అతిపెద్ద గ్రంథి ఏది?", opts: ["Thyroid", "Pancreas", "Liver", "Pituitary"], te_opts: ["థైరాయిడ్", "క్లోమం", "కాలేయం (Liver)", "పిట్యూటరీ"], ans: 2 },
-  { mode: "master", cat: "Physics", q: "Which lens is used to correct nearsightedness (Myopia)?", te_q: "హ్రస్వదృష్టి (Myopia) నివారణకు ఉపయోగించే కటకం ఏది?", opts: ["Convex Lens", "Concave Lens", "Cylindrical Lens", "Bifocal Lens"], te_opts: ["కుంభాకార కటకం", "పుటాకార కటకం (Concave)", "స్థూపాకార కటకం", "ద్వినాభి కటకం"], ans: 1 },
-  { mode: "master", cat: "Geography", q: "Which strait separates India and Sri Lanka?", te_q: "భారతదేశం మరియు శ్రీలంకలను వేరు చేసే జలసంధి ఏది?", opts: ["Malacca Strait", "Palk Strait", "Bering Strait", "Hormuz Strait"], te_opts: ["మలక్కా జలసంధి", "పాక్ జలసంధి (Palk Strait)", "బేరింగ్ జలసంధి", "హార్ముజ్ జలసంధి"], ans: 1 },
-  { mode: "master", cat: "Chemistry", q: "Which gas is commonly known as Laughing Gas?", te_q: "లాఫింగ్ గ్యాస్ (Laughing Gas) అని ఏ వాయువును పిలుస్తారు?", opts: ["Nitric Oxide", "Nitrous Oxide", "Carbon Monoxide", "Sulfur Dioxide"], te_opts: ["నైట్రిక్ ఆక్సైడ్", "నైట్రస్ ఆక్సైడ్", "కార్బన్ మోనాక్సైడ్", "సల్ఫర్ డయాక్సైడ్"], ans: 1 },
-  { mode: "master", cat: "Tech", q: "Who is considered the father of modern computer science?", te_q: "ఆధునిక కంప్యూటర్ సైన్స్ పితామహుడు అని ఎవరిని పిలుస్తారు?", opts: ["Bill Gates", "Alan Turing", "Charles Babbage", "Tim Berners-Lee"], te_opts: ["బిల్ గేట్స్", "అలాన్ ట్యూరింగ్", "చార్లెస్ బాబేజ్", "టిమ్ బెర్నర్స్-లీ"], ans: 1 },
-  { mode: "master", cat: "Biology", q: "What is the universal donor human blood group?", te_q: "సార్వత్రిక దాత (Universal Donor) అని ఏ రక్త వర్గాన్ని పిలుస్తారు?", opts: ["AB-positive", "O-negative", "A-negative", "B-positive"], te_opts: ["AB-పాజిటివ్", "O-నెగటివ్", "A-నెగటివ్", "B-పాజిటివ్"], ans: 1 },
-  { mode: "master", cat: "Earth", q: "Which scale is used to measure earthquake magnitude?", te_q: "భూకంప తీవ్రతను కొలవడానికి ఉపయోగించే స్కేల్ ఏది?", opts: ["Beaufort Scale", "Richter Scale", "Kelvin Scale", "Mohs Scale"], te_opts: ["బ్యూఫోర్ట్ స్కేల్", "రిక్టర్ స్కేల్", "కెల్విన్ స్కేల్", "మోస్ స్కేల్"], ans: 1 },
-  { mode: "master", cat: "Logic", q: "A clock shows 3:15. What is the angle between the hour and minute hands?", te_q: "గడియారంలో 3:15 అయినప్పుడు గంటల ముల్లు, నిమిషాల ముల్లు మధ్య కోణం ఎంత?", opts: ["0°", "7.5°", "15°", "30°"], te_opts: ["0°", "7.5°", "15°", "30°"], ans: 1 },
-  { mode: "master", cat: "History", q: "Who built the famous Thousand Pillar Temple in Hanamkonda?", te_q: "హనుమకొండలోని ప్రసిద్ధ వెయ్యి స్తంభాల గుడిని నిర్మించింది ఎవరు?", opts: ["Ganapati Deva", "Rudra Deva", "Prataparudra", "Rani Rudrama Devi"], te_opts: ["గణపతి దేవుడు", "రుద్ర దేవుడు", "ప్రతాపరుద్రుడు", "రాణి రుద్రమదేవి"], ans: 1 },
-  { mode: "master", cat: "Physics", q: "What type of energy is stored in a stretched rubber band?", te_q: "సాగదీసిన రబ్బరు బ్యాండ్‌లో నిల్వ ఉండే శక్తి ఏది?", opts: ["Kinetic Energy", "Elastic Potential Energy", "Thermal Energy", "Chemical Energy"], te_opts: ["గతి శక్తి", "స్థితిస్థాపక స్థితి శక్తి", "ఉష్ణ శక్తి", "రసాయన శక్తి"], ans: 1 },
-  { mode: "master", cat: "Chemistry", q: "Which acid is present in lemons and oranges?", te_q: "నిమ్మకాయలు మరియు నారింజ పండ్లలో ఉండే ఆమ్లం ఏది?", opts: ["Acetic Acid", "Citric Acid", "Lactic Acid", "Tartaric Acid"], te_opts: ["ఎసిటిక్ ఆమ్లం", "సిట్రిక్ ఆమ్లం", "లాక్టిక్ ఆమ్లం", "టార్టారిక్ ఆమ్లం"], ans: 1 },
-  { mode: "master", cat: "Space", q: "How long does sunlight take to reach Earth approximately?", te_q: "సూర్యకాంతి భూమిని చేరుకోవడానికి సుమారు ఎంత సమయం పడుతుంది?", opts: ["8 seconds", "8 minutes", "8 hours", "80 seconds"], te_opts: ["8 సెకన్లు", "8 నిమిషాలు", "8 గంటలు", "80 సెకన్లు"], ans: 1 },
-  { mode: "master", cat: "Biology", q: "Which pigment gives human skin and hair their color?", te_q: "మానవ చర్మం మరియు జుట్టుకు రంగునిచ్చే వర్ణద్రవ్యం ఏది?", opts: ["Hemoglobin", "Melanin", "Keratin", "Collagen"], te_opts: ["హిమోగ్లోబిన్", "మెలనిన్ (Melanin)", "కెరాటిన్", "కొల్లాజెన్"], ans: 1 },
-  { mode: "master", cat: "World GK", q: "Which is the smallest independent country in the world by area?", te_q: "విస్తీర్ణం పరంగా ప్రపంచంలో అతిచిన్న స్వతంత్ర దేశం ఏది?", opts: ["Monaco", "Vatican City", "San Marino", "Maldives"], te_opts: ["మొనాకో", "వాటికన్ సిటీ", "శాన్ మారినో", "మాల్దీవులు"], ans: 1 }
-
+  { mode: "master", cat: "Biology", q: "What is the powerhouse of a biological cell?", te_q: "కణశక్తి భాండాగారం అని దేనిని పిలుస్తారు?", opts: ["Nucleus", "Ribosome", "Mitochondria", "Cytoplasm"], te_opts: ["కేంద్రకం", "రైబోజోమ్", "మైటోకాండ్రియా", "సైటోప్లాజమ్"], ans: 2 }
 ];
 
 const BOSSES = [
@@ -133,24 +30,34 @@ const BOSSES = [
   { name: "Inferno Titan 👹", hp: 420, atk: 20 }
 ];
 
-// Persistent Save
-let profile = JSON.parse(localStorage.getItem("blazequest_v5") || "null") || {
+// Persistent Profile
+let profile = JSON.parse(localStorage.getItem("blazequest_v6") || "null") || {
   bestScore: 0,
   maxStage: 1,
   kills: 0,
   gems: 0,
   selectedHero: "mage",
   unlockedHeroes: ["mage"],
+  achievements: [],
   lang: "en",
-  musicTrack: 1 // 0: Off, 1: Arena, 2: Cyber, 3: Zen
+  musicTrack: 1
 };
 
 function saveProfile() {
-  localStorage.setItem("blazequest_v5", JSON.stringify(profile));
+  localStorage.setItem("blazequest_v6", JSON.stringify(profile));
   document.getElementById("best-score").textContent = profile.bestScore;
   document.getElementById("max-stage").textContent = profile.maxStage;
   document.getElementById("total-kills").textContent = profile.kills;
   document.getElementById("gems-display").textContent = profile.gems;
+  document.getElementById("trophy-count").textContent = `${profile.achievements.length} / ${ACHIEVEMENTS.length} Unlocked`;
+}
+
+function unlockTrophy(id) {
+  if (!profile.achievements.includes(id)) {
+    profile.achievements.push(id);
+    saveProfile();
+    renderTrophies();
+  }
 }
 
 document.getElementById("lang-btn").addEventListener("click", () => {
@@ -171,6 +78,7 @@ let state = {
   p1MaxHp: 100,
   p2Hp: 140,
   p2MaxHp: 140,
+  bossEnraged: false,
   rage: 100,
   shieldTimer: 0,
   shieldCharges: 2,
@@ -188,7 +96,7 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }
 
-// WEB AUDIO ENGINE (Sound Effects + 3 Custom Synthesized Soundtracks!)
+// Web Audio SFX & Custom Soundtracks
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
 function playSound(freq, type = "sawtooth", duration = 0.14) {
@@ -207,7 +115,6 @@ function playSound(freq, type = "sawtooth", duration = 0.14) {
   osc.stop(audioCtx.currentTime + duration);
 }
 
-// 3 Custom Offline Background Soundtracks
 const TRACKS = [
   { name: "🎵 Off", tempo: 400, wave: "sine", notes: [] },
   { name: "🎵 Arena", tempo: 240, wave: "triangle", notes: [146.8, 174.6, 220.0, 196.0, 146.8, 261.6, 220.0, 174.6] },
@@ -254,7 +161,7 @@ document.getElementById("music-btn").onclick = () => {
 };
 updateMusicBtn();
 
-// Background Embers
+// Ambient Embers
 const bgCanvas = document.getElementById("bg-embers");
 const bgCtx = bgCanvas.getContext("2d");
 let bgEmbers = Array.from({ length: 28 }, () => ({
@@ -280,7 +187,7 @@ function animateBg() {
 }
 animateBg();
 
-// Hero Selector
+// Render Heroes & Trophy Room
 function renderHeroes() {
   const box = document.getElementById("hero-selector");
   box.innerHTML = "";
@@ -304,17 +211,32 @@ function renderHeroes() {
         profile.gems -= h.cost;
         profile.unlockedHeroes.push(h.id);
         profile.selectedHero = h.id;
+        unlockTrophy("collector");
         saveProfile();
         renderHeroes();
       } else {
-        alert(`Kill more monsters to earn ${h.cost - profile.gems} more Gems!`);
+        alert(`Defeat monsters to earn ${h.cost - profile.gems} more Gems!`);
       }
     };
     box.appendChild(btn);
   });
 }
+
+function renderTrophies() {
+  const row = document.getElementById("achievements-row");
+  row.innerHTML = "";
+  ACHIEVEMENTS.forEach((a) => {
+    const unlocked = profile.achievements.includes(a.id);
+    const div = document.createElement("div");
+    div.className = `ach-card ${unlocked ? "unlocked" : ""}`;
+    div.innerHTML = `<span>${unlocked ? a.icon : "🔒"}</span><span>${a.title}</span>`;
+    row.appendChild(div);
+  });
+}
+
 saveProfile();
 renderHeroes();
+renderTrophies();
 
 // Battle Type Switch
 document.getElementById("type-solo").onclick = () => {
@@ -360,13 +282,14 @@ function addFloatText(x, y, text, color) {
   floatingTexts.push({ x, y, text, color, life: 45 });
 }
 
-function shootProjectile(fromPlayer, dmg, size, color, label = "") {
+function shootProjectile(fromPlayer, dmg, size, color, label = "", vyOffset = 0) {
   const startX = fromPlayer ? 75 : canvas.width - 75;
   const targetX = fromPlayer ? canvas.width - 75 : 75;
   const y = canvas.height * 0.56 + (Math.random() - 0.5) * 26;
   projectiles.push({
     fromPlayer, x: startX, y, targetX,
-    vx: fromPlayer ? 11 : -9,
+    vx: fromPlayer ? 11 : -8.5,
+    vy: vyOffset,
     dmg, size, color, label
   });
 }
@@ -379,14 +302,36 @@ function gameLoop() {
     document.getElementById("rage-fill").style.width = `${state.rage}%`;
     document.getElementById("rage-text").textContent = `${Math.floor(state.rage)}%`;
 
+    const ultBtn = document.getElementById("btn-volcano");
+    if (state.rage >= 100) ultBtn.classList.add("ready");
+    else ultBtn.classList.remove("ready");
+
     if (state.shieldTimer > 0) state.shieldTimer--;
 
+    // Check Enraged Boss 2nd Phase (< 50% HP)
+    if (!state.bossEnraged && state.p2Hp <= state.p2MaxHp * 0.5 && state.p2Hp > 0) {
+      state.bossEnraged = true;
+      shakeFrames = 18;
+      spawnFireBurst(canvas.width - 68, canvas.height * 0.55, "#ff0044", 55);
+      addFloatText(canvas.width - 90, 40, "🔥 BOSS ENRAGED!", "#ff4d6d");
+      playSound(150, "sawtooth", 0.35);
+    }
+
+    // Boss Attacks (Faster + Triple Spread Shot when Enraged!)
     state.bossAttackTimer++;
-    const attackInterval = state.mode === "junior" ? 190 : state.mode === "explorer" ? 150 : 115;
-    if (state.bossAttackTimer >= attackInterval) {
+    const baseInterval = state.mode === "junior" ? 190 : state.mode === "explorer" ? 150 : 115;
+    const interval = state.bossEnraged ? Math.round(baseInterval * 0.72) : baseInterval;
+
+    if (state.bossAttackTimer >= interval) {
       state.bossAttackTimer = 0;
       const boss = BOSSES[(state.stage - 1) % BOSSES.length];
-      shootProjectile(false, boss.atk, 14, "#a855f7");
+      if (state.bossEnraged) {
+        shootProjectile(false, Math.round(boss.atk * 0.85), 13, "#ff0054", "", -1.2);
+        shootProjectile(false, boss.atk, 15, "#a855f7", "", 0);
+        shootProjectile(false, Math.round(boss.atk * 0.85), 13, "#ff0054", "", 1.2);
+      } else {
+        shootProjectile(false, boss.atk, 15, "#a855f7");
+      }
       playSound(190, "sawtooth", 0.18);
     }
   }
@@ -441,16 +386,22 @@ function gameLoop() {
   const bossY = canvas.height * 0.62 - bob;
 
   ctx.beginPath();
-  ctx.arc(bossX, bossY - 14, 38, 0, Math.PI * 2);
-  ctx.fillStyle = state.bossFlash > 0 ? "rgba(255, 0, 0, 0.55)" : "rgba(168, 85, 247, 0.24)";
+  ctx.arc(bossX, bossY - 14, state.bossEnraged ? 46 : 38, 0, Math.PI * 2);
+  ctx.fillStyle = state.bossFlash > 0
+    ? "rgba(255, 0, 0, 0.6)"
+    : state.bossEnraged
+    ? "rgba(255, 0, 85, 0.42)"
+    : "rgba(168, 85, 247, 0.24)";
   ctx.fill();
 
-  ctx.font = "64px serif";
+  ctx.font = state.bossEnraged ? "74px serif" : "64px serif";
   ctx.fillText(bossIcon, bossX, bossY);
 
   for (let i = projectiles.length - 1; i >= 0; i--) {
     const p = projectiles[i];
     p.x += p.vx;
+    p.y += p.vy || 0;
+
     ctx.beginPath();
     ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
     ctx.fillStyle = p.color;
@@ -515,7 +466,31 @@ function gameLoop() {
 }
 requestAnimationFrame(gameLoop);
 
-// LIVE ACTION BUTTONS
+// MID-AIR FIREBALL DEFLECTING + RAPID FIRE ON CANVAS TAP
+canvas.addEventListener("pointerdown", (e) => {
+  if (!state.inBattle || state.paused) return;
+  const rect = canvas.getBoundingClientRect();
+  const tapX = (e.clientX - rect.left) * (canvas.width / rect.width);
+  const tapY = (e.clientY - rect.top) * (canvas.height / rect.height);
+
+  // Check if player tapped near any incoming enemy projectile to deflect it!
+  for (let i = projectiles.length - 1; i >= 0; i--) {
+    const p = projectiles[i];
+    if (!p.fromPlayer && Math.hypot(p.x - tapX, p.y - tapY) < 42) {
+      spawnFireBurst(p.x, p.y, "#38bdf8", 32);
+      addFloatText(p.x, p.y - 10, "💥 DEFLECTED!", "#7dd3fc");
+      playSound(740, "triangle", 0.16);
+      state.score += 100;
+      state.rage = Math.min(100, state.rage + 15);
+      unlockTrophy("deflector");
+      projectiles.splice(i, 1);
+      updateHud();
+      return;
+    }
+  }
+  fireBasicAttack();
+});
+
 function fireBasicAttack() {
   if (!state.inBattle || state.paused) return;
   if (state.rage < 15) {
@@ -530,8 +505,26 @@ function fireBasicAttack() {
 }
 
 document.getElementById("btn-fireball").onclick = fireBasicAttack;
-canvas.onclick = fireBasicAttack;
 
+// 100% RAGE VOLCANO CATACLYSM ULTIMATE (8-Meteor Screen Finisher!)
+document.getElementById("btn-volcano").onclick = () => {
+  if (!state.inBattle || state.paused || state.rage < 100) return;
+  state.rage = 0;
+  shakeFrames = 25;
+  unlockTrophy("volcano");
+  addFloatText(canvas.width * 0.5, 45, "🌋 VOLCANO CATACLYSM!", "#ffbe0b");
+  playSound(680, "sawtooth", 0.4);
+
+  const hero = HEROES.find((h) => h.id === profile.selectedHero) || HEROES[0];
+  for (let m = 0; m < 8; m++) {
+    setTimeout(() => {
+      if (!state.inBattle) return;
+      shootProjectile(true, Math.round(hero.baseDmg * 1.4), 18, m % 2 === 0 ? "#ff2a00" : "#ffbe0b", " 🌋");
+    }, m * 95);
+  }
+};
+
+// Puzzle Wave
 document.getElementById("btn-puzzle-boost").onclick = () => {
   if (!state.inBattle) return;
   state.paused = true;
@@ -595,6 +588,7 @@ function openQuickPuzzle() {
   }
 }
 
+// Brain Meteor Quiz
 document.getElementById("btn-knowledge-meteor").onclick = () => {
   if (!state.inBattle) return;
   state.paused = true;
@@ -661,6 +655,7 @@ function openMeteorQuiz() {
   });
 }
 
+// Shield & Heal
 document.getElementById("btn-shield").onclick = () => {
   if (!state.inBattle || state.shieldCharges <= 0) return;
   state.shieldCharges--;
@@ -697,6 +692,7 @@ function goHome() {
   document.getElementById("home-screen").classList.add("active");
   document.getElementById("home-btn").classList.add("hidden");
   renderHeroes();
+  renderTrophies();
 }
 
 document.querySelectorAll(".mode-card").forEach((btn) => {
@@ -724,6 +720,7 @@ function startBattle() {
   state.p1Hp = 100;
   state.p2MaxHp = state.battleType === "pvp" ? 150 : boss.hp + (state.stage - 1) * 40;
   state.p2Hp = state.p2MaxHp;
+  state.bossEnraged = false;
   state.rage = 100;
   state.shieldCharges = 2;
   state.healCharges = 2;
@@ -762,6 +759,10 @@ function handleVictory() {
   profile.gems += gems;
   profile.bestScore = Math.max(profile.bestScore, state.score);
   profile.maxStage = Math.max(profile.maxStage, state.stage + 1);
+
+  unlockTrophy("first_kill");
+  if (profile.kills >= 5) unlockTrophy("kills_5");
+  if (state.battleType === "pvp") unlockTrophy("pvp_win");
   saveProfile();
 
   document.getElementById("end-emoji").textContent = "💀🔥";
