@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#ff5500" />
-  <meta name="description" content="BlazeQuest v2: Offline Battle, Fire, Multi-Puzzle & Knowledge Arena" />
+  <meta name="theme-color" content="#ff3c00" />
+  <meta name="description" content="BlazeQuest: Real-Time Fire Battle, Action Shooting, Puzzle & Knowledge Arena" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
   <link rel="manifest" href="manifest.json" />
-  <title>BlazeQuest: Fire & Knowledge Arena</title>
+  <title>BlazeQuest: Fire Battle Arena</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -14,10 +16,10 @@
   <div id="app">
     <!-- Top Header -->
     <header class="top-bar">
-      <div class="brand">🔥 BlazeQuest <span class="ver-tag">PRO</span></div>
+      <div class="brand">🔥 BlazeQuest <span class="ver-tag">BATTLE</span></div>
       <div class="top-controls">
+        <button id="lang-btn" class="lang-btn">EN | తెలుగు</button>
         <span class="gem-pill">💎 <strong id="gems-display">0</strong></span>
-        <span id="offline-badge" class="badge hidden">Offline</span>
         <button id="sound-btn" class="icon-btn" title="Toggle Sound">🔊</button>
         <button id="home-btn" class="icon-btn hidden" title="Home">🏠</button>
       </div>
@@ -26,70 +28,72 @@
     <!-- HOME SCREEN -->
     <main id="home-screen" class="screen active">
       <div class="hero-card">
-        <div class="flame-emblem">🔥⚔️🧠</div>
+        <div class="flame-emblem">🔥🐉⚔️</div>
         <h1>BlazeQuest</h1>
-        <p class="subtitle">3 Puzzle Modes • Knowledge Ignition • Fire Boss Battles</p>
+        <p id="ui-subtitle" class="subtitle">Blast Monsters • Solve Fire Puzzles • Unleash Knowledge Meteors</p>
         <div class="stats-pill">
+          <span>💀 Kills: <strong id="total-kills">0</strong></span>
           <span>🏆 Best: <strong id="best-score">0</strong></span>
           <span>⭐ Stage: <strong id="max-stage">1</strong></span>
-          <span>🔥 Streak: <strong id="streak-days">1</strong>d</span>
         </div>
       </div>
 
-      <!-- Unlockable Fire Heroes -->
+      <!-- Solo vs 2-Player Family Duel -->
+      <div class="battle-type-switch">
+        <button id="type-solo" class="type-btn active">⚔️ Monster Hunt (Solo)</button>
+        <button id="type-pvp" class="type-btn">🔥 2-Player Fire Duel</button>
+      </div>
+
+      <!-- Unlockable Fire Warriors -->
       <div class="section-row">
-        <h2 class="section-label">1. Select Your Fire Hero</h2>
-        <span class="tiny-hint">Tap to equip or unlock</span>
+        <h2 id="ui-hero-lbl" class="section-label">1. Choose Fire Warrior</h2>
+        <span class="tiny-hint">Tap to equip/unlock</span>
       </div>
       <div id="hero-selector" class="hero-grid"></div>
 
-      <!-- Difficulty Modes -->
-      <h2 class="section-label">2. Choose Age / Difficulty & Start</h2>
+      <!-- Age / Difficulty Modes -->
+      <h2 id="ui-mode-lbl" class="section-label">2. Enter Battle Arena</h2>
       <div class="mode-grid">
         <button class="mode-card junior" data-mode="junior">
           <div class="mode-icon">🐣</div>
           <div class="mode-info">
-            <h3>Junior (Ages 6–12)</h3>
-            <p>Easy 3×3 Puzzles • Fun Trivia • 20s Timer</p>
+            <h3 id="ui-junior-t">Junior Warrior (Ages 6–12)</h3>
+            <p id="ui-junior-d">Fast Fireballs • Easy 3×3 Puzzles • Fun Trivia</p>
           </div>
-          <span class="play-arrow">▶</span>
+          <span class="play-arrow">⚔️</span>
         </button>
         <button class="mode-card explorer" data-mode="explorer">
           <div class="mode-icon">🧭</div>
           <div class="mode-info">
-            <h3>Explorer (Teens & Adults)</h3>
-            <p>4×4 Mixed Puzzles • World & Science GK • 15s Timer</p>
+            <h3 id="ui-explorer-t">Flame Knight (Teens & Adults)</h3>
+            <p id="ui-explorer-d">Heavy Bosses • 4×4 Action Puzzles • India & World GK</p>
           </div>
-          <span class="play-arrow">▶</span>
+          <span class="play-arrow">⚔️</span>
         </button>
         <button class="mode-card master" data-mode="master">
           <div class="mode-icon">🐉</div>
           <div class="mode-info">
-            <h3>Master (Brainiacs & Seniors)</h3>
-            <p>Fast Logic & Math Grids • Deep Trivia • 1.5× Gems</p>
+            <h3 id="ui-master-t">Inferno Master (Hardcore & Seniors)</h3>
+            <p id="ui-master-d">Fierce Titans • Rapid Brain Puzzles • 1.5× Gems</p>
           </div>
-          <span class="play-arrow">▶</span>
+          <span class="play-arrow">⚔️</span>
         </button>
       </div>
-
-      <!-- Offline Achievements -->
-      <h2 class="section-label">Trophy Room</h2>
-      <div id="achievements-row" class="achievements-grid"></div>
     </main>
 
-    <!-- GAMEPLAY SCREEN -->
+    <!-- LIVE ACTION BATTLE SCREEN -->
     <main id="game-screen" class="screen">
-      <!-- Battle Canvas Arena -->
+      <!-- Live Battle Canvas -->
       <section class="arena-wrapper">
         <div class="hud-row">
           <div class="fighter-hud">
-            <span class="fighter-name"><span id="hero-avatar">🧙‍♂️</span> Lv.<span id="stage-num">1</span></span>
+            <span class="fighter-name" id="left-fighter-name">🧙‍♂️ Warrior</span>
             <div class="hp-bar"><div id="player-hp-fill" class="hp-fill player"></div></div>
             <small id="player-hp-text">100 / 100</small>
           </div>
           <div class="score-hud">
             <div class="score-val" id="current-score">0</div>
-            <div class="combo-val" id="combo-text">Combo x1</div>
+            <div class="combo-val" id="combo-text">Stage 1</div>
           </div>
           <div class="fighter-hud right">
             <span class="fighter-name" id="boss-name">Shadow Imp 👾</span>
@@ -97,58 +101,75 @@
             <small id="boss-hp-text">100 / 100</small>
           </div>
         </div>
-        <canvas id="battle-canvas"></canvas>
-        <div id="battle-banner" class="battle-banner">Step 1: Charge Your Fire!</div>
 
-        <!-- Tactical Power-Up Bar -->
-        <div class="powerup-bar">
-          <button id="pu-heal" class="pu-btn" title="Restore 35 HP">🧪 Heal (+35)</button>
-          <button id="pu-hint" class="pu-btn" title="Remove 2 wrong answers">💡 50/50 Hint</button>
-          <button id="pu-overdrive" class="pu-btn" title="Double next fire damage">💥 2× Blaze</button>
+        <!-- Full-Action Canvas -->
+        <canvas id="battle-canvas"></canvas>
+
+        <!-- Fire Energy Meter -->
+        <div class="energy-row">
+          <span>🔥 Fire Rage:</span>
+          <div class="energy-bar"><div id="rage-fill" class="energy-fill"></div></div>
+          <strong id="rage-text">100%</strong>
+        </div>
+
+        <!-- LIVE ACTION ATTACK DECK (Always Active!) -->
+        <div id="combat-deck" class="combat-deck">
+          <button id="btn-fireball" class="atk-btn fire">
+            <span class="atk-icon">🔥</span>
+            <span class="atk-name">Fireball</span>
+            <small>Rapid Tap!</small>
+          </button>
+          <button id="btn-puzzle-boost" class="atk-btn puzzle">
+            <span class="atk-icon">🧩</span>
+            <span class="atk-name">Puzzle Wave</span>
+            <small>3× Flame Blast</small>
+          </button>
+          <button id="btn-knowledge-meteor" class="atk-btn meteor">
+            <span class="atk-icon">☄️</span>
+            <span class="atk-name">Brain Meteor</span>
+            <small>Mega Kill Strike</small>
+          </button>
+        </div>
+
+        <!-- Mini Heal / Shield Bar -->
+        <div class="sub-actions">
+          <button id="btn-shield" class="mini-btn">🛡️ Fire Shield (<span id="shield-charges">2</span>)</button>
+          <button id="btn-heal" class="mini-btn">🧪 Heal +40 (<span id="heal-charges">2</span>)</button>
         </div>
       </section>
 
-      <!-- STEP 1: PUZZLE PANEL -->
-      <section id="puzzle-panel" class="action-panel">
+      <!-- POP-UP PUZZLE OVERLAY (Triggered when tapping Puzzle Wave) -->
+      <section id="puzzle-panel" class="action-panel hidden">
         <div class="panel-header">
-          <h3 id="puzzle-title">🧩 Step 1: Fire Rune Memory</h3>
-          <span class="charge-pill">Charge: <strong id="charge-percent">50%</strong></span>
+          <h3 id="puzzle-title">🧩 Solve Fast for 3× Flame Wave!</h3>
+          <button id="close-puzzle-btn" class="close-mini">✕</button>
         </div>
-        <p class="panel-hint" id="puzzle-hint">Memorize the lit tiles, then tap them to charge your fireball!</p>
+        <p class="panel-hint" id="puzzle-hint">Tap the glowing fire runes!</p>
         <div id="puzzle-grid" class="puzzle-grid"></div>
       </section>
 
-      <!-- STEP 2: KNOWLEDGE PANEL -->
+      <!-- POP-UP KNOWLEDGE METEOR OVERLAY (Triggered when tapping Brain Meteor) -->
       <section id="quiz-panel" class="action-panel hidden">
         <div class="panel-header">
-          <span id="question-cat" class="cat-badge">Science</span>
+          <span id="question-cat" class="cat-badge">☄️ Meteor Strike</span>
           <span class="timer-pill">⏱️ <strong id="quiz-timer">15</strong>s</span>
         </div>
         <div class="timer-bar"><div id="timer-fill" class="timer-fill"></div></div>
         <p id="question-text" class="question-text">Loading question...</p>
         <div id="options-grid" class="options-grid"></div>
       </section>
-
-      <!-- STEP 3: BATTLE LOG / NEXT TURN -->
-      <section id="turn-panel" class="action-panel hidden">
-        <div id="turn-result-box" class="turn-result-box">
-          <h3 id="turn-title">🔥 Super Fire Blast!</h3>
-          <p id="turn-desc">You dealt 45 damage!</p>
-        </div>
-        <button id="next-turn-btn" class="primary-btn">Next Puzzle Charge ⚡</button>
-      </section>
     </main>
 
-    <!-- GAME OVER / VICTORY MODAL -->
+    <!-- VICTORY / DEFEAT MODAL -->
     <div id="end-modal" class="modal hidden">
       <div class="modal-card">
-        <div id="end-emoji" class="end-emoji">🏆</div>
-        <h2 id="end-title">Stage Cleared!</h2>
+        <div id="end-emoji" class="end-emoji">💀🔥</div>
+        <h2 id="end-title">Monster Defeated!</h2>
         <p id="end-summary">Score: 0</p>
-        <div id="end-gems" class="reward-banner">+25 💎 Fire Gems Earned!</div>
+        <div id="end-gems" class="reward-banner">+30 💎 Fire Gems Earned!</div>
         <div class="modal-actions">
-          <button id="modal-primary-btn" class="primary-btn">Battle Next Boss 🔥</button>
-          <button id="modal-home-btn" class="secondary-btn">Return to Home</button>
+          <button id="modal-primary-btn" class="primary-btn">Hunt Next Monster 🔥</button>
+          <button id="modal-home-btn" class="secondary-btn">Return to Camp</button>
         </div>
       </div>
     </div>
