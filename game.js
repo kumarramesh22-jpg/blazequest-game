@@ -1,154 +1,107 @@
-// Heroes & Perks
+// Heroes & Combat Stats
 const HEROES = [
-  { id: "mage", name: "Ember Mage", avatar: "🧙‍♂️", cost: 0, perk: "Balanced Fire • +10% Charge", dmgMult: 1.0, healOnCrit: 0 },
-  { id: "phoenix", name: "Phoenix Knight", avatar: "🦅", cost: 120, perk: "Heals +12 HP on Super Blast", dmgMult: 1.15, healOnCrit: 12 },
-  { id: "dragon", name: "Dragon Lord", avatar: "🐉", cost: 300, perk: "1.4× Mega Fire Damage", dmgMult: 1.4, healOnCrit: 5 }
+  { id: "mage", name: "Ember Mage", avatar: "🧙‍♂️", cost: 0, perk: "Fast Fireballs • Balanced", baseDmg: 10 },
+  { id: "phoenix", name: "Phoenix Knight", avatar: "🦅", cost: 120, perk: "Burn Over Time + Heals", baseDmg: 13 },
+  { id: "dragon", name: "Dragon Lord", avatar: "🐉", cost: 300, perk: "1.5× Dragon Inferno", baseDmg: 16 }
 ];
 
-// Achievements
-const ACHIEVEMENTS = [
-  { id: "first_win", icon: "🏅", title: "First Boss Slain" },
-  { id: "combo_4", icon: "⚡", title: "4× Knowledge Streak" },
-  { id: "full_charge", icon: "🔥", title: "100% Pure Charge" },
-  { id: "hero_unlock", icon: "🐉", title: "Hero Collector" }
-];
-
-// Expanded Offline Question Bank (45 Questions across 3 Modes)
+// Bilingual Offline Question Bank (English + Telugu)
 const QUESTIONS = [
-  // JUNIOR (Ages 6-12)
-  { mode: "junior", cat: "Space", q: "Which planet is known as the Red Planet?", opts: ["Venus", "Mars", "Jupiter", "Saturn"], ans: 1 },
-  { mode: "junior", cat: "Animals", q: "How many legs does a spider have?", opts: ["6", "8", "10", "4"], ans: 1 },
-  { mode: "junior", cat: "Nature", q: "What do plants need from sunlight to make food?", opts: ["Energy", "Snow", "Sand", "Smoke"], ans: 0 },
-  { mode: "junior", cat: "Animals", q: "Which is the largest land animal on Earth?", opts: ["Lion", "Giraffe", "African Elephant", "Rhino"], ans: 2 },
-  { mode: "junior", cat: "Science", q: "What freezes to become ice?", opts: ["Milk", "Water", "Oil", "Juice"], ans: 1 },
-  { mode: "junior", cat: "India GK", q: "Which bird is the national bird of India?", opts: ["Parrot", "Peacock", "Eagle", "Swan"], ans: 1 },
-  { mode: "junior", cat: "Nature", q: "How many colors are in a rainbow?", opts: ["5", "6", "7", "8"], ans: 2 },
-  { mode: "junior", cat: "Body", q: "What gas do humans breathe in to stay alive?", opts: ["Oxygen", "Helium", "Carbon", "Neon"], ans: 0 },
-  { mode: "junior", cat: "Math", q: "Which shape has 3 sides?", opts: ["Square", "Circle", "Triangle", "Rectangle"], ans: 2 },
-  { mode: "junior", cat: "Animals", q: "What is the baby of a frog called?", opts: ["Kitten", "Tadpole", "Cub", "Calf"], ans: 1 },
-  { mode: "junior", cat: "Space", q: "What is the closest star to Earth?", opts: ["Moon", "The Sun", "Polaris", "Mars"], ans: 1 },
-  { mode: "junior", cat: "India GK", q: "Which festival is called the Festival of Lights?", opts: ["Holi", "Diwali", "Pongal", "Onam"], ans: 1 },
-  { mode: "junior", cat: "Math", q: "What is 7 × 8?", opts: ["54", "56", "64", "48"], ans: 1 },
-  { mode: "junior", cat: "Animals", q: "Which animal is known as the Ship of the Desert?", opts: ["Horse", "Camel", "Elephant", "Donkey"], ans: 1 },
-  { mode: "junior", cat: "Food", q: "Which fruit keeps the doctor away if eaten daily?", opts: ["Banana", "Apple", "Grapes", "Mango"], ans: 1 },
+  { mode: "junior", cat: "Space", q: "Which planet is known as the Red Planet?", te_q: "అరుణ గ్రహం (Red Planet) అని ఏ గ్రహాన్ని పిలుస్తారు?", opts: ["Venus", "Mars", "Jupiter", "Saturn"], te_opts: ["శుక్రుడు", "అంగారకుడు (Mars)", "బృహస్పతి", "శని"], ans: 1 },
+  { mode: "junior", cat: "Animals", q: "How many legs does a spider have?", te_q: "సాలీడుకు ఎన్ని కాళ్లు ఉంటాయి?", opts: ["6", "8", "10", "4"], te_opts: ["6", "8", "10", "4"], ans: 1 },
+  { mode: "junior", cat: "India GK", q: "Which bird is the national bird of India?", te_q: "భారతదేశ జాతీయ పక్షి ఏది?", opts: ["Parrot", "Peacock", "Eagle", "Swan"], te_opts: ["చిలుక", "నెమలి", "గద్ద", "హంస"], ans: 1 },
+  { mode: "junior", cat: "Nature", q: "How many colors are in a rainbow?", te_q: "ఇంద్రధనస్సులో ఎన్ని రంగులు ఉంటాయి?", opts: ["5", "6", "7", "8"], te_opts: ["5", "6", "7", "8"], ans: 2 },
+  { mode: "junior", cat: "Math", q: "What is 7 × 8?", te_q: "7 × 8 ఎంత?", opts: ["54", "56", "64", "48"], te_opts: ["54", "56", "64", "48"], ans: 1 },
+  { mode: "junior", cat: "Space", q: "What is the closest star to Earth?", te_q: "భూమికి అత్యంత దగ్గరగా ఉన్న నక్షత్రం ఏది?", opts: ["Moon", "The Sun", "Polaris", "Mars"], te_opts: ["చంద్రుడు", "సూర్యుడు", "ధ్రువ నక్షత్రం", "అంగారకుడు"], ans: 1 },
 
-  // EXPLORER (Teens & Adults)
-  { mode: "explorer", cat: "Space", q: "Which Indian mission landed near the Moon's south pole?", opts: ["Mangalyaan", "Chandrayaan-3", "Aditya-L1", "Gaganyaan"], ans: 1 },
-  { mode: "explorer", cat: "Chemistry", q: "What is the chemical symbol for Gold?", opts: ["Go", "Gd", "Au", "Ag"], ans: 2 },
-  { mode: "explorer", cat: "Biology", q: "Which organ in the human body pumps blood?", opts: ["Lungs", "Brain", "Heart", "Liver"], ans: 2 },
-  { mode: "explorer", cat: "Geography", q: "Which is the longest river in the world?", opts: ["Amazon", "Nile", "Ganga", "Yangtze"], ans: 1 },
-  { mode: "explorer", cat: "Science", q: "What is the hardest natural substance on Earth?", opts: ["Iron", "Diamond", "Quartz", "Granite"], ans: 1 },
-  { mode: "explorer", cat: "Geography", q: "How many continents are there on Earth?", opts: ["5", "6", "7", "8"], ans: 2 },
-  { mode: "explorer", cat: "Health", q: "Which vitamin do we get mainly from sunlight?", opts: ["Vitamin A", "Vitamin B12", "Vitamin C", "Vitamin D"], ans: 3 },
-  { mode: "explorer", cat: "Physics", q: "What is the speed of light approximately?", opts: ["300,000 km/s", "150,000 km/s", "3,000 km/s", "30,000 km/s"], ans: 0 },
-  { mode: "explorer", cat: "Space", q: "Which planet has the most prominent ring system?", opts: ["Mars", "Uranus", "Saturn", "Neptune"], ans: 2 },
-  { mode: "explorer", cat: "Inventions", q: "Who invented the telephone?", opts: ["Thomas Edison", "Alexander Graham Bell", "Nikola Tesla", "Isaac Newton"], ans: 1 },
-  { mode: "explorer", cat: "India GK", q: "Which city is known as the Pearl City of India?", opts: ["Jaipur", "Hyderabad", "Mumbai", "Kochi"], ans: 1 },
-  { mode: "explorer", cat: "Tech", q: "What does CPU stand for in a computer?", opts: ["Central Processing Unit", "Core Power Unit", "Computer Program Utility", "Central Panel Unit"], ans: 0 },
-  { mode: "explorer", cat: "Geography", q: "Which is the largest ocean on Earth?", opts: ["Atlantic", "Indian", "Arctic", "Pacific"], ans: 3 },
-  { mode: "explorer", cat: "Science", q: "Which gas do plants absorb from the air?", opts: ["Oxygen", "Nitrogen", "Carbon Dioxide", "Hydrogen"], ans: 2 },
-  { mode: "explorer", cat: "History", q: "Who is known as the Missile Man of India?", opts: ["C.V. Raman", "Homi Bhabha", "Dr. A.P.J. Abdul Kalam", "Vikram Sarabhai"], ans: 2 },
+  { mode: "explorer", cat: "Space", q: "Which Indian mission landed near the Moon's south pole?", te_q: "చంద్రుని దక్షిణ ధ్రువం వద్ద దిగిన భారత అంతరిక్ష నౌక ఏది?", opts: ["Mangalyaan", "Chandrayaan-3", "Aditya-L1", "Gaganyaan"], te_opts: ["మంగళయాన్", "చంద్రయాన్-3", "ఆదిత్య-L1", "గగన్‌యాన్"], ans: 1 },
+  { mode: "explorer", cat: "Telangana GK", q: "Which historic temple is located in Hanamkonda/Warangal?", te_q: "హనుమకొండ/వరంగల్‌లో ఉన్న చారిత్రాత్మక ఆలయం ఏది?", opts: ["Golconda", "Thousand Pillar Temple", "Charminar", "Lepakshi"], te_opts: ["గోల్కొండ", "వెయ్యి స్తంభాల గుడి", "చార్మినార్", "లేపాక్షి"], ans: 1 },
+  { mode: "explorer", cat: "Chemistry", q: "What is the chemical symbol for Gold?", te_q: "బంగారం (Gold) యొక్క రసాయన సంకేతం ఏమిటి?", opts: ["Go", "Gd", "Au", "Ag"], te_opts: ["Go", "Gd", "Au", "Ag"], ans: 2 },
+  { mode: "explorer", cat: "Biology", q: "Which organ pumps blood in the human body?", te_q: "మానవ శరీరంలో రక్తాన్ని పంప్ చేసే అవయవం ఏది?", opts: ["Lungs", "Brain", "Heart", "Liver"], te_opts: ["ఊపిరితిత్తులు", "మెదడు", "గుండె", "కాలేయం"], ans: 2 },
+  { mode: "explorer", cat: "History", q: "Who is known as the Missile Man of India?", te_q: "భారత క్షిపణి పితామహుడు అని ఎవరిని పిలుస్తారు?", opts: ["C.V. Raman", "Homi Bhabha", "Dr. A.P.J. Abdul Kalam", "Vikram Sarabhai"], te_opts: ["సి.వి. రామన్", "హోమీ భాభా", "డా. ఏ.పీ.జే. అబ్దుల్ కలాం", "విక్రమ్ సారాభాయ్"], ans: 2 },
+  { mode: "explorer", cat: "Science", q: "What is the hardest natural substance on Earth?", te_q: "భూమిపై అత్యంత కఠినమైన సహజ పదార్థం ఏది?", opts: ["Iron", "Diamond", "Quartz", "Granite"], te_opts: ["ఇనుము", "వజ్రం (Diamond)", "క్వార్ట్జ్", "గ్రానైట్"], ans: 1 },
 
-  // MASTER (Brainiacs & Seniors)
-  { mode: "master", cat: "Chemistry", q: "Which element has the atomic number 1?", opts: ["Helium", "Oxygen", "Hydrogen", "Carbon"], ans: 2 },
-  { mode: "master", cat: "Biology", q: "What is the powerhouse of a biological cell?", opts: ["Nucleus", "Ribosome", "Mitochondria", "Cytoplasm"], ans: 2 },
-  { mode: "master", cat: "Space", q: "In which year did India launch its first satellite, Aryabhata?", opts: ["1969", "1975", "1984", "1991"], ans: 1 },
-  { mode: "master", cat: "Earth", q: "Which atmospheric layer contains the ozone layer?", opts: ["Troposphere", "Stratosphere", "Mesosphere", "Thermosphere"], ans: 1 },
-  { mode: "master", cat: "Physics", q: "What is the SI unit of electrical resistance?", opts: ["Volt", "Ampere", "Ohm", "Watt"], ans: 2 },
-  { mode: "master", cat: "Math History", q: "Which Indian mathematician formalized zero as a number?", opts: ["Brahmagupta", "Bhaskara II", "Panini", "Charaka"], ans: 0 },
-  { mode: "master", cat: "Chemistry", q: "Which metal remains liquid at room temperature?", opts: ["Gallium", "Mercury", "Sodium", "Lead"], ans: 1 },
-  { mode: "master", cat: "Biology", q: "What is the rarest human blood type?", opts: ["O-negative", "B-negative", "AB-negative", "A-positive"], ans: 2 },
-  { mode: "master", cat: "Physics", q: "Which phenomenon causes the sky to appear blue?", opts: ["Refraction", "Rayleigh Scattering", "Diffraction", "Reflection"], ans: 1 },
-  { mode: "master", cat: "Anatomy", q: "How many bones are in an adult human body?", opts: ["196", "206", "216", "226"], ans: 1 },
-  { mode: "master", cat: "Physics", q: "Who discovered the law of gravity?", opts: ["Albert Einstein", "Galileo Galilei", "Isaac Newton", "Stephen Hawking"], ans: 2 },
-  { mode: "master", cat: "Logic", q: "If 3 cats catch 3 mice in 3 minutes, how long for 100 cats to catch 100 mice?", opts: ["100 mins", "3 mins", "30 mins", "1 min"], ans: 1 },
-  { mode: "master", cat: "World GK", q: "Which country is known as the Land of the Rising Sun?", opts: ["China", "South Korea", "Japan", "Thailand"], ans: 2 },
-  { mode: "master", cat: "Science", q: "What is the pH value of pure neutral water?", opts: ["5", "7", "9", "11"], ans: 1 },
-  { mode: "master", cat: "History", q: "Who was the first Indian to win a Nobel Prize?", opts: ["C.V. Raman", "Rabindranath Tagore", "Amartya Sen", "Mother Teresa"], ans: 1 }
+  { mode: "master", cat: "Biology", q: "What is the powerhouse of a biological cell?", te_q: "కణశక్తి భాండాగారం అని దేనిని పిలుస్తారు?", opts: ["Nucleus", "Ribosome", "Mitochondria", "Cytoplasm"], te_opts: ["కేంద్రకం", "రైబోజోమ్", "మైటోకాండ్రియా", "సైటోప్లాజమ్"], ans: 2 },
+  { mode: "master", cat: "Space", q: "In which year did India launch its first satellite, Aryabhata?", te_q: "భారతదేశం తన మొదటి ఉపగ్రహం ఆర్యభట్టను ఏ సంవత్సరంలో ప్రయోగించింది?", opts: ["1969", "1975", "1984", "1991"], te_opts: ["1969", "1975", "1984", "1991"], ans: 1 },
+  { mode: "master", cat: "Physics", q: "What is the SI unit of electrical resistance?", te_q: "విద్యుత్ నిరోధం యొక్క SI ప్రమాణం ఏమిటి?", opts: ["Volt", "Ampere", "Ohm", "Watt"], te_opts: ["వోల్ట్", "ఆంపియర్", "ఓమ్ (Ohm)", "వాట్"], ans: 2 },
+  { mode: "master", cat: "Chemistry", q: "Which metal remains liquid at room temperature?", te_q: "గది ఉష్ణోగ్రత వద్ద ద్రవ రూపంలో ఉండే లోహం ఏది?", opts: ["Gallium", "Mercury", "Sodium", "Lead"], te_opts: ["గాలియం", "పాదరసం (Mercury)", "సోడియం", "సీసం"], ans: 1 },
+  { mode: "master", cat: "Anatomy", q: "How many bones are in an adult human body?", te_q: "వయోజన మానవ శరీరంలో ఎన్ని ఎముకలు ఉంటాయి?", opts: ["196", "206", "216", "226"], te_opts: ["196", "206", "216", "226"], ans: 1 },
+  { mode: "master", cat: "History", q: "Who was the first Indian to win a Nobel Prize?", te_q: "నోబెల్ బహుమతి గెలుచుకున్న మొదటి భారతీయుడు ఎవరు?", opts: ["C.V. Raman", "Rabindranath Tagore", "Amartya Sen", "Mother Teresa"], te_opts: ["సి.వి. రామన్", "రవీంద్రనాథ్ ఠాగూర్", "అమర్త్య సేన్", "మదర్ థెరిసా"], ans: 1 }
 ];
 
 const BOSSES = [
-  { name: "Shadow Imp 👾", hp: 95, atk: 14, color: "#a855f7" },
-  { name: "Frost Golem ❄️", hp: 130, atk: 18, color: "#38bdf8" },
-  { name: "Iron Knight 🛡️", hp: 165, atk: 22, color: "#94a3b8" },
-  { name: "Storm Wyvern 🐲", hp: 200, atk: 26, color: "#facc15" },
-  { name: "Inferno Titan 👹", hp: 245, atk: 30, color: "#ef4444" }
+  { name: "Shadow Imp 👾", hp: 140, atk: 8 },
+  { name: "Frost Golem ❄️", hp: 200, atk: 11 },
+  { name: "Iron Warlord 🛡️", hp: 260, atk: 14 },
+  { name: "Storm Wyvern 🐲", hp: 330, atk: 17 },
+  { name: "Inferno Titan 👹", hp: 420, atk: 20 }
 ];
 
-// Persistent Profile
-let profile = JSON.parse(localStorage.getItem("blazequest_v2") || "null") || {
+// Persistent Save
+let profile = JSON.parse(localStorage.getItem("blazequest_v4") || "null") || {
   bestScore: 0,
   maxStage: 1,
+  kills: 0,
   gems: 0,
   selectedHero: "mage",
   unlockedHeroes: ["mage"],
-  achievements: [],
-  streak: 1,
-  lastPlayDate: new Date().toDateString()
+  lang: "en"
 };
 
-// Update daily streak
-const today = new Date().toDateString();
-if (profile.lastPlayDate !== today) {
-  const yesterday = new Date(Date.now() - 86400000).toDateString();
-  profile.streak = profile.lastPlayDate === yesterday ? profile.streak + 1 : 1;
-  profile.lastPlayDate = today;
-  saveProfile();
-}
-
 function saveProfile() {
-  localStorage.setItem("blazequest_v2", JSON.stringify(profile));
+  localStorage.setItem("blazequest_v4", JSON.stringify(profile));
   document.getElementById("best-score").textContent = profile.bestScore;
   document.getElementById("max-stage").textContent = profile.maxStage;
+  document.getElementById("total-kills").textContent = profile.kills;
   document.getElementById("gems-display").textContent = profile.gems;
-  document.getElementById("streak-days").textContent = profile.streak;
 }
 
-function unlockAchievement(id) {
-  if (!profile.achievements.includes(id)) {
-    profile.achievements.push(id);
-    saveProfile();
-    renderAchievements();
-  }
-}
+document.getElementById("lang-btn").addEventListener("click", () => {
+  profile.lang = profile.lang === "en" ? "te" : "en";
+  document.getElementById("lang-btn").textContent = profile.lang === "en" ? "EN | తెలుగు" : "తెలుగు | EN";
+  saveProfile();
+});
 
-// Game Session State
+// Active Battle State
 let state = {
+  inBattle: false,
+  paused: false,
+  battleType: "solo",
   mode: "explorer",
   stage: 1,
-  turnCount: 0,
   score: 0,
-  combo: 1,
-  playerHp: 100,
-  playerMaxHp: 100,
-  bossHp: 100,
-  bossMaxHp: 100,
-  charge: 50,
+  p1Hp: 100,
+  p1MaxHp: 100,
+  p2Hp: 140,
+  p2MaxHp: 140,
+  rage: 100,
+  shieldTimer: 0,
+  shieldCharges: 2,
+  healCharges: 2,
+  bossAttackTimer: 0,
+  bossFlash: 0,
+  heroRecoil: 0,
   soundOn: true,
-  usedQuestions: [],
   timerId: null,
-  overdriveActive: false,
-  puUsed: { heal: false, hint: false, overdrive: false },
   currentQuestion: null
 };
 
-// Register Service Worker
+// Service Worker
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("sw.js").then(() => {
-    document.getElementById("offline-badge").classList.remove("hidden");
-  }).catch(() => {});
+  navigator.serviceWorker.register("sw.js").catch(() => {});
 }
 
-// Web Audio Sound Synthesizer
+// Web Audio Combat Sound Effects
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-function playTone(freq, type = "sine", duration = 0.15) {
+function playSound(freq, type = "sawtooth", duration = 0.14) {
   if (!state.soundOn) return;
   if (audioCtx.state === "suspended") audioCtx.resume();
   const osc = audioCtx.createOscillator();
   const gain = audioCtx.createGain();
   osc.type = type;
   osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-  gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(freq * 0.4, audioCtx.currentTime + duration);
+  gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
   gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
   osc.connect(gain);
   gain.connect(audioCtx.destination);
@@ -156,95 +109,86 @@ function playTone(freq, type = "sine", duration = 0.15) {
   osc.stop(audioCtx.currentTime + duration);
 }
 
-// Background Ambient Embers
+// Background Embers
 const bgCanvas = document.getElementById("bg-embers");
 const bgCtx = bgCanvas.getContext("2d");
-let bgEmbers = Array.from({ length: 24 }, () => ({
+let bgEmbers = Array.from({ length: 28 }, () => ({
   x: Math.random() * window.innerWidth,
   y: Math.random() * window.innerHeight,
-  r: 1 + Math.random() * 2.5,
-  vy: -0.3 - Math.random() * 0.7
+  r: 1.2 + Math.random() * 2.5,
+  vy: -0.5 - Math.random() * 0.9
 }));
 
-function animateBgEmbers() {
+function animateBg() {
   bgCanvas.width = window.innerWidth;
   bgCanvas.height = window.innerHeight;
   bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
   bgEmbers.forEach((e) => {
     e.y += e.vy;
-    if (e.y < 0) {
-      e.y = bgCanvas.height;
-      e.x = Math.random() * bgCanvas.width;
-    }
-    bgCtx.fillStyle = "rgba(255, 130, 0, 0.28)";
+    if (e.y < 0) { e.y = bgCanvas.height; e.x = Math.random() * bgCanvas.width; }
+    bgCtx.fillStyle = "rgba(255, 100, 0, 0.35)";
     bgCtx.beginPath();
     bgCtx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
     bgCtx.fill();
   });
-  requestAnimationFrame(animateBgEmbers);
+  requestAnimationFrame(animateBg);
 }
-animateBgEmbers();
+animateBg();
 
-// Render Heroes & Achievements on Home
+// Hero Selector
 function renderHeroes() {
-  const container = document.getElementById("hero-selector");
-  container.innerHTML = "";
+  const box = document.getElementById("hero-selector");
+  box.innerHTML = "";
   HEROES.forEach((h) => {
     const unlocked = profile.unlockedHeroes.includes(h.id);
     const selected = profile.selectedHero === h.id;
-    const card = document.createElement("button");
-    card.className = `hero-tile ${selected ? "selected" : ""} ${!unlocked ? "locked" : ""}`;
-    card.innerHTML = `
+    const btn = document.createElement("button");
+    btn.className = `hero-tile ${selected ? "selected" : ""}`;
+    btn.innerHTML = `
       <div class="hero-emoji">${h.avatar}</div>
       <h4>${h.name}</h4>
       <div class="hero-perk">${h.perk}</div>
-      <span class="hero-cost">${selected ? "✓ Equipped" : unlocked ? "Select" : `💎 ${h.cost}`}</span>
+      <span class="hero-cost">${selected ? "✓ Ready" : unlocked ? "Equip" : `💎 ${h.cost}`}</span>
     `;
-    card.addEventListener("click", () => {
+    btn.onclick = () => {
       if (unlocked) {
         profile.selectedHero = h.id;
-        playTone(520, "triangle", 0.12);
         saveProfile();
         renderHeroes();
       } else if (profile.gems >= h.cost) {
         profile.gems -= h.cost;
         profile.unlockedHeroes.push(h.id);
         profile.selectedHero = h.id;
-        playTone(760, "triangle", 0.25);
-        unlockAchievement("hero_unlock");
         saveProfile();
         renderHeroes();
       } else {
-        playTone(180, "sawtooth", 0.15);
-        alert(`Earn ${h.cost - profile.gems} more Fire Gems in battle to unlock ${h.name}!`);
+        alert(`Kill more monsters to earn ${h.cost - profile.gems} more Gems!`);
       }
-    });
-    container.appendChild(card);
+    };
+    box.appendChild(btn);
   });
 }
-
-function renderAchievements() {
-  const row = document.getElementById("achievements-row");
-  row.innerHTML = "";
-  ACHIEVEMENTS.forEach((a) => {
-    const unlocked = profile.achievements.includes(a.id);
-    const div = document.createElement("div");
-    div.className = `ach-card ${unlocked ? "unlocked" : ""}`;
-    div.innerHTML = `<span>${unlocked ? a.icon : "🔒"}</span><span>${a.title}</span>`;
-    row.appendChild(div);
-  });
-}
-
 saveProfile();
 renderHeroes();
-renderAchievements();
 
-// Battle Arena Canvas
+// Battle Type Switch
+document.getElementById("type-solo").onclick = () => {
+  state.battleType = "solo";
+  document.getElementById("type-solo").classList.add("active");
+  document.getElementById("type-pvp").classList.remove("active");
+};
+document.getElementById("type-pvp").onclick = () => {
+  state.battleType = "pvp";
+  document.getElementById("type-pvp").classList.add("active");
+  document.getElementById("type-solo").classList.remove("active");
+};
+
+// LIVE ACTION CANVAS ENGINE
 const canvas = document.getElementById("battle-canvas");
 const ctx = canvas.getContext("2d");
+let projectiles = [];
 let particles = [];
 let floatingTexts = [];
-let fireball = null;
 let shakeFrames = 0;
 
 function resizeCanvas() {
@@ -253,558 +197,480 @@ function resizeCanvas() {
 }
 window.addEventListener("resize", resizeCanvas);
 
-function spawnExplosion(x, y, color, count = 30) {
+function spawnFireBurst(x, y, color, count = 25) {
   for (let i = 0; i < count; i++) {
-    const angle = Math.random() * Math.PI * 2;
-    const speed = 1 + Math.random() * 5;
+    const a = Math.random() * Math.PI * 2;
+    const s = 1.5 + Math.random() * 5.5;
     particles.push({
       x, y,
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed,
-      life: 25 + Math.random() * 22,
+      vx: Math.cos(a) * s,
+      vy: Math.sin(a) * s - 1,
+      life: 22 + Math.random() * 20,
       color
     });
   }
 }
 
-function spawnFloatingText(x, y, text, color) {
+function addFloatText(x, y, text, color) {
   floatingTexts.push({ x, y, text, color, life: 45 });
 }
 
-function launchProjectile(fromLeft, isSuper, onHit) {
-  const startX = fromLeft ? 65 : canvas.width - 65;
-  const targetX = fromLeft ? canvas.width - 65 : 65;
-  const y = canvas.height * 0.55;
-  fireball = {
+function shootProjectile(fromPlayer, dmg, size, color, label = "") {
+  const startX = fromPlayer ? 75 : canvas.width - 75;
+  const targetX = fromPlayer ? canvas.width - 75 : 75;
+  const y = canvas.height * 0.56 + (Math.random() - 0.5) * 26;
+  projectiles.push({
+    fromPlayer,
     x: startX,
-    targetX,
     y,
-    vx: fromLeft ? (isSuper ? 12 : 7.5) : -8.5,
-    radius: fromLeft ? (isSuper ? 19 : 11) : 13,
-    color: fromLeft ? (isSuper ? "#ff5500" : "#fbbf24") : "#a855f7",
-    onHit
-  };
+    targetX,
+    vx: fromPlayer ? 11 : -9,
+    dmg,
+    size,
+    color,
+    label
+  });
 }
 
-function renderArena() {
+// Main 60FPS Real-Time Combat Loop
+function gameLoop() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // Regenerate Fire Rage smoothly
+  if (state.inBattle && !state.paused) {
+    state.rage = Math.min(100, state.rage + 0.45);
+    document.getElementById("rage-fill").style.width = `${state.rage}%`;
+    document.getElementById("rage-text").textContent = `${Math.floor(state.rage)}%`;
+
+    if (state.shieldTimer > 0) state.shieldTimer--;
+
+    // Boss Periodic Fire Attacks!
+    state.bossAttackTimer++;
+    const attackInterval = state.mode === "junior" ? 190 : state.mode === "explorer" ? 150 : 115;
+    if (state.bossAttackTimer >= attackInterval) {
+      state.bossAttackTimer = 0;
+      const boss = BOSSES[(state.stage - 1) % BOSSES.length];
+      shootProjectile(false, boss.atk, 14, "#a855f7");
+      playSound(190, "sawtooth", 0.18);
+    }
+  }
+
   ctx.save();
   if (shakeFrames > 0) {
-    ctx.translate((Math.random() - 0.5) * 9, (Math.random() - 0.5) * 9);
+    ctx.translate((Math.random() - 0.5) * 10, (Math.random() - 0.5) * 10);
     shakeFrames--;
   }
 
-  // Arena Floor Glow
-  ctx.fillStyle = "rgba(255, 115, 0, 0.14)";
-  ctx.fillRect(0, canvas.height - 26, canvas.width, 26);
+  // Lava Floor Glow
+  const lavaGrad = ctx.createLinearGradient(0, canvas.height - 40, 0, canvas.height);
+  lavaGrad.addColorStop(0, "rgba(255, 60, 0, 0)");
+  lavaGrad.addColorStop(1, "rgba(255, 60, 0, 0.45)");
+  ctx.fillStyle = lavaGrad;
+  ctx.fillRect(0, canvas.height - 40, canvas.width, 40);
 
-  // Avatars
+  // Ambient Arena Sparks
+  if (state.inBattle && Math.random() < 0.35) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: canvas.height - 8,
+      vx: (Math.random() - 0.5) * 1.2,
+      vy: -1.5 - Math.random() * 2,
+      life: 30,
+      color: "#ff7b00"
+    });
+  }
+
+  // Hero Sprite (Large & Animated)
   const hero = HEROES.find((h) => h.id === profile.selectedHero) || HEROES[0];
-  ctx.font = "42px serif";
+  const bob = Math.sin(Date.now() / 180) * 4;
+  if (state.heroRecoil > 0) state.heroRecoil--;
+  const heroX = 68 - state.heroRecoil * 2;
+  const heroY = canvas.height * 0.62 + bob;
+
+  // Hero Fire Aura
+  ctx.beginPath();
+  ctx.arc(heroX, heroY - 14, 34, 0, Math.PI * 2);
+  ctx.fillStyle = state.shieldTimer > 0 ? "rgba(56, 189, 248, 0.35)" : "rgba(255, 115, 0, 0.22)";
+  ctx.fill();
+  if (state.shieldTimer > 0) {
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+  }
+
+  ctx.font = "58px serif";
   ctx.textAlign = "center";
-  ctx.fillText(hero.avatar, 58, canvas.height * 0.65);
+  ctx.fillText(hero.avatar, heroX, heroY);
 
+  // Boss / Enemy Sprite (Large & Animated)
   const boss = BOSSES[(state.stage - 1) % BOSSES.length];
-  ctx.fillText(boss.name.split(" ").pop(), canvas.width - 58, canvas.height * 0.65);
+  const bossIcon = state.battleType === "pvp" ? "🧝‍♀️" : boss.name.split(" ").pop();
+  if (state.bossFlash > 0) state.bossFlash--;
+  const bossX = canvas.width - 68 + (state.bossFlash > 0 ? (Math.random() - 0.5) * 10 : 0);
+  const bossY = canvas.height * 0.62 - bob;
 
-  // Fireball
-  if (fireball) {
-    fireball.x += fireball.vx;
+  ctx.beginPath();
+  ctx.arc(bossX, bossY - 14, 38, 0, Math.PI * 2);
+  ctx.fillStyle = state.bossFlash > 0 ? "rgba(255, 0, 0, 0.55)" : "rgba(168, 85, 247, 0.24)";
+  ctx.fill();
+
+  ctx.font = "64px serif";
+  ctx.fillText(bossIcon, bossX, bossY);
+
+  // Update & Draw Multiple Simultaneous Projectiles!
+  for (let i = projectiles.length - 1; i >= 0; i--) {
+    const p = projectiles[i];
+    p.x += p.vx;
+
     ctx.beginPath();
-    ctx.arc(fireball.x, fireball.y, fireball.radius, 0, Math.PI * 2);
-    ctx.fillStyle = fireball.color;
-    ctx.shadowBlur = 20;
-    ctx.shadowColor = fireball.color;
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.shadowBlur = 18;
+    ctx.shadowColor = p.color;
     ctx.fill();
     ctx.shadowBlur = 0;
-    spawnExplosion(fireball.x, fireball.y, fireball.color, 2);
 
-    const reached = fireball.vx > 0 ? fireball.x >= fireball.targetX : fireball.x <= fireball.targetX;
-    if (reached) {
-      spawnExplosion(fireball.targetX, fireball.y, fireball.color, 38);
-      shakeFrames = 11;
-      const cb = fireball.onHit;
-      fireball = null;
-      if (cb) cb();
+    spawnFireBurst(p.x, p.y, p.color, 2);
+
+    const hit = p.fromPlayer ? p.x >= p.targetX : p.x <= p.targetX;
+    if (hit) {
+      spawnFireBurst(p.targetX, p.y, p.color, p.size * 2);
+      shakeFrames = Math.min(14, Math.floor(p.size * 0.7));
+      playSound(p.fromPlayer ? 320 : 140, "square", 0.14);
+
+      if (p.fromPlayer) {
+        state.p2Hp = Math.max(0, state.p2Hp - p.dmg);
+        state.bossFlash = 8;
+        state.score += p.dmg * 15;
+        addFloatText(canvas.width - 75, 45 + Math.random() * 25, `-${p.dmg}${p.label}`, "#fde047");
+        updateHud();
+        if (state.p2Hp <= 0 && state.inBattle) {
+          handleVictory();
+        }
+      } else {
+        const finalDmg = state.shieldTimer > 0 ? Math.max(1, Math.round(p.dmg * 0.25)) : p.dmg;
+        state.p1Hp = Math.max(0, state.p1Hp - finalDmg);
+        addFloatText(75, 50, state.shieldTimer > 0 ? `🛡️ -${finalDmg}` : `-${finalDmg}`, "#f87171");
+        updateHud();
+        if (state.p1Hp <= 0 && state.inBattle) {
+          handleDefeat();
+        }
+      }
+      projectiles.splice(i, 1);
     }
   }
 
   // Particles
-  particles.forEach((p) => {
-    p.x += p.vx;
-    p.y += p.vy;
-    p.life--;
-    ctx.fillStyle = p.color;
-    ctx.globalAlpha = Math.max(0, p.life / 42);
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const pt = particles[i];
+    pt.x += pt.vx;
+    pt.y += pt.vy;
+    pt.life--;
+    ctx.fillStyle = pt.color;
+    ctx.globalAlpha = Math.max(0, pt.life / 35);
     ctx.beginPath();
-    ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
+    ctx.arc(pt.x, pt.y, 3.2, 0, Math.PI * 2);
     ctx.fill();
-  });
+    if (pt.life <= 0) particles.splice(i, 1);
+  }
   ctx.globalAlpha = 1;
-  particles = particles.filter((p) => p.life > 0);
 
   // Floating Damage Numbers
-  floatingTexts.forEach((ft) => {
-    ft.y -= 0.9;
+  for (let i = floatingTexts.length - 1; i >= 0; i--) {
+    const ft = floatingTexts[i];
+    ft.y -= 1.1;
     ft.life--;
-    ctx.font = "bold 16px sans-serif";
+    ctx.font = "900 17px sans-serif";
     ctx.fillStyle = ft.color;
     ctx.globalAlpha = Math.max(0, ft.life / 45);
     ctx.fillText(ft.text, ft.x, ft.y);
-  });
+    if (ft.life <= 0) floatingTexts.splice(i, 1);
+  }
   ctx.globalAlpha = 1;
-  floatingTexts = floatingTexts.filter((ft) => ft.life > 0);
 
   ctx.restore();
-  requestAnimationFrame(renderArena);
+  requestAnimationFrame(gameLoop);
 }
-requestAnimationFrame(renderArena);
+requestAnimationFrame(gameLoop);
 
-// Controls
-document.getElementById("sound-btn").addEventListener("click", () => {
+// LIVE ACTION BUTTONS
+// 1. Rapid Fireball (Tap Canvas OR Fireball Button!)
+function fireBasicAttack() {
+  if (!state.inBattle || state.paused) return;
+  if (state.rage < 15) {
+    addFloatText(75, 80, "Recharging!", "#94a3b8");
+    return;
+  }
+  state.rage -= 15;
+  state.heroRecoil = 5;
+  const hero = HEROES.find((h) => h.id === profile.selectedHero) || HEROES[0];
+  shootProjectile(true, hero.baseDmg, 11, "#ff6b00");
+  playSound(520, "triangle", 0.1);
+}
+
+document.getElementById("btn-fireball").onclick = fireBasicAttack;
+canvas.onclick = fireBasicAttack;
+
+// 2. Puzzle Wave (Quick 5-sec mini puzzle -> Unleashes 3-Fireball Wave!)
+document.getElementById("btn-puzzle-boost").onclick = () => {
+  if (!state.inBattle) return;
+  state.paused = true;
+  document.getElementById("puzzle-panel").classList.remove("hidden");
+  document.getElementById("quiz-panel").classList.add("hidden");
+  openQuickPuzzle();
+};
+
+document.getElementById("close-puzzle-btn").onclick = () => {
+  document.getElementById("puzzle-panel").classList.add("hidden");
+  state.paused = false;
+};
+
+function openQuickPuzzle() {
+  const size = state.mode === "junior" ? 3 : 4;
+  const total = size * size;
+  const count = state.mode === "junior" ? 3 : 4;
+  const grid = document.getElementById("puzzle-grid");
+  grid.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
+  grid.innerHTML = "";
+
+  const positions = Array.from({ length: total }, (_, i) => i).sort(() => Math.random() - 0.5).slice(0, count);
+  let nextNum = 1;
+  document.getElementById("puzzle-hint").textContent = `Tap numbers 1 to ${count} fast to fire a Triple Flame Wave!`;
+
+  for (let i = 0; i < total; i++) {
+    const tile = document.createElement("button");
+    tile.className = "rune-tile";
+    const idx = positions.indexOf(i);
+    if (idx !== -1) {
+      const val = idx + 1;
+      tile.textContent = val;
+      tile.classList.add("lit");
+      tile.onclick = () => {
+        if (val === nextNum) {
+          tile.classList.remove("lit");
+          tile.classList.add("solved");
+          playSound(450 + val * 80, "triangle", 0.1);
+          nextNum++;
+          if (nextNum > count) {
+            document.getElementById("puzzle-panel").classList.add("hidden");
+            state.paused = false;
+            state.rage = 100;
+            const hero = HEROES.find((h) => h.id === profile.selectedHero) || HEROES[0];
+            // Fire 3 consecutive flame waves!
+            [0, 120, 240].forEach((delay) => {
+              setTimeout(() => shootProjectile(true, hero.baseDmg + 8, 15, "#ff2a00", " WAVE!"), delay);
+            });
+          }
+        } else {
+          tile.classList.add("wrong");
+          setTimeout(() => {
+            document.getElementById("puzzle-panel").classList.add("hidden");
+            state.paused = false;
+          }, 300);
+        }
+      };
+    } else {
+      tile.textContent = "🔥";
+    }
+    grid.appendChild(tile);
+  }
+}
+
+// 3. Knowledge Meteor Strike (Answer 1 Question -> Drops Massive Kill Meteor!)
+document.getElementById("btn-knowledge-meteor").onclick = () => {
+  if (!state.inBattle) return;
+  state.paused = true;
+  document.getElementById("quiz-panel").classList.remove("hidden");
+  document.getElementById("puzzle-panel").classList.add("hidden");
+  openMeteorQuiz();
+};
+
+function openMeteorQuiz() {
+  const pool = QUESTIONS.filter((q) => q.mode === state.mode);
+  const qObj = pool[Math.floor(Math.random() * pool.length)];
+  const isTe = profile.lang === "te" && qObj.te_q;
+
+  document.getElementById("question-cat").textContent = `☄️ ${qObj.cat}`;
+  document.getElementById("question-text").textContent = isTe ? qObj.te_q : qObj.q;
+
+  const optsGrid = document.getElementById("options-grid");
+  optsGrid.innerHTML = "";
+
+  let timeLeft = state.mode === "junior" ? 18 : 12;
+  document.getElementById("quiz-timer").textContent = timeLeft;
+  clearInterval(state.timerId);
+  state.timerId = setInterval(() => {
+    timeLeft--;
+    document.getElementById("quiz-timer").textContent = Math.max(0, timeLeft);
+    document.getElementById("timer-fill").style.width = `${(timeLeft / 15) * 100}%`;
+    if (timeLeft <= 0) {
+      clearInterval(state.timerId);
+      document.getElementById("quiz-panel").classList.add("hidden");
+      state.paused = false;
+    }
+  }, 1000);
+
+  const opts = isTe ? qObj.te_opts : qObj.opts;
+  opts.forEach((txt, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "option-btn";
+    btn.textContent = txt;
+    btn.onclick = () => {
+      clearInterval(state.timerId);
+      const ok = idx === qObj.ans;
+      btn.classList.add(ok ? "correct" : "wrong");
+      setTimeout(() => {
+        document.getElementById("quiz-panel").classList.add("hidden");
+        state.paused = false;
+        if (ok) {
+          state.rage = 100;
+          const hero = HEROES.find((h) => h.id === profile.selectedHero) || HEROES[0];
+          const meteorDmg = hero.baseDmg * 5;
+          shootProjectile(true, meteorDmg, 24, "#facc15", " METEOR!");
+          if (hero.id === "phoenix") {
+            state.p1Hp = Math.min(state.p1MaxHp, state.p1Hp + 20);
+            addFloatText(75, 45, "+20 HP!", "#4ade80");
+            updateHud();
+          }
+        } else {
+          shootProjectile(true, 6, 8, "#fbbf24");
+        }
+      }, 450);
+    };
+    optsGrid.appendChild(btn);
+  });
+}
+
+// Shield & Heal Buttons
+document.getElementById("btn-shield").onclick = () => {
+  if (!state.inBattle || state.shieldCharges <= 0) return;
+  state.shieldCharges--;
+  state.shieldTimer = 240; // ~4 seconds of 75% damage reduction
+  document.getElementById("shield-charges").textContent = state.shieldCharges;
+  if (state.shieldCharges === 0) document.getElementById("btn-shield").disabled = true;
+  playSound(640, "sine", 0.2);
+};
+
+document.getElementById("btn-heal").onclick = () => {
+  if (!state.inBattle || state.healCharges <= 0) return;
+  state.healCharges--;
+  state.p1Hp = Math.min(state.p1MaxHp, state.p1Hp + 40);
+  addFloatText(75, 45, "+40 HP!", "#4ade80");
+  document.getElementById("heal-charges").textContent = state.healCharges;
+  if (state.healCharges === 0) document.getElementById("btn-heal").disabled = true;
+  playSound(720, "sine", 0.2);
+  updateHud();
+};
+
+// Navigation & Stage Flow
+document.getElementById("sound-btn").onclick = () => {
   state.soundOn = !state.soundOn;
   document.getElementById("sound-btn").textContent = state.soundOn ? "🔊" : "🔇";
-});
+};
 
-document.getElementById("home-btn").addEventListener("click", goHome);
-document.getElementById("modal-home-btn").addEventListener("click", goHome);
+document.getElementById("home-btn").onclick = goHome;
+document.getElementById("modal-home-btn").onclick = goHome;
 
 function goHome() {
+  state.inBattle = false;
   clearInterval(state.timerId);
   document.getElementById("end-modal").classList.add("hidden");
   document.getElementById("game-screen").classList.remove("active");
   document.getElementById("home-screen").classList.add("active");
   document.getElementById("home-btn").classList.add("hidden");
   renderHeroes();
-  renderAchievements();
 }
 
-// Power-up Buttons
-document.getElementById("pu-heal").addEventListener("click", () => {
-  if (state.puUsed.heal) return;
-  state.puUsed.heal = true;
-  document.getElementById("pu-heal").disabled = true;
-  state.playerHp = Math.min(state.playerMaxHp, state.playerHp + 35);
-  spawnFloatingText(65, 65, "+35 HP!", "#4ade80");
-  playTone(620, "sine", 0.2);
-  updateHud();
-});
-
-document.getElementById("pu-hint").addEventListener("click", () => {
-  if (state.puUsed.hint || document.getElementById("quiz-panel").classList.contains("hidden")) return;
-  state.puUsed.hint = true;
-  document.getElementById("pu-hint").disabled = true;
-  const optsGrid = document.getElementById("options-grid");
-  let removed = 0;
-  Array.from(optsGrid.children).forEach((btn, idx) => {
-    if (idx !== state.currentQuestion.ans && removed < 2) {
-      btn.style.visibility = "hidden";
-      removed++;
-    }
-  });
-  playTone(540, "triangle", 0.15);
-});
-
-document.getElementById("pu-overdrive").addEventListener("click", () => {
-  if (state.puUsed.overdrive) return;
-  state.puUsed.overdrive = true;
-  state.overdriveActive = true;
-  const btn = document.getElementById("pu-overdrive");
-  btn.disabled = true;
-  btn.classList.add("active-glow");
-  playTone(700, "square", 0.2);
-});
-
-// Start Game Mode
 document.querySelectorAll(".mode-card").forEach((btn) => {
-  btn.addEventListener("click", () => {
+  btn.onclick = () => {
     state.mode = btn.dataset.mode;
     state.stage = 1;
     state.score = 0;
-    state.combo = 1;
-    state.usedQuestions = [];
-    startStage();
-  });
+    startBattle();
+  };
 });
 
-function startStage() {
+function startBattle() {
   document.getElementById("home-screen").classList.remove("active");
   document.getElementById("game-screen").classList.add("active");
   document.getElementById("home-btn").classList.remove("hidden");
   document.getElementById("end-modal").classList.add("hidden");
+  document.getElementById("puzzle-panel").classList.add("hidden");
+  document.getElementById("quiz-panel").classList.add("hidden");
   resizeCanvas();
 
   const hero = HEROES.find((h) => h.id === profile.selectedHero) || HEROES[0];
-  document.getElementById("hero-avatar").textContent = hero.avatar;
-
   const boss = BOSSES[(state.stage - 1) % BOSSES.length];
-  state.playerMaxHp = 100;
-  state.playerHp = 100;
-  state.bossMaxHp = boss.hp + Math.floor((state.stage - 1) / BOSSES.length) * 45;
-  state.bossHp = state.bossMaxHp;
-  state.turnCount = 0;
-  state.overdriveActive = false;
-  state.puUsed = { heal: false, hint: false, overdrive: false };
 
-  ["pu-heal", "pu-hint", "pu-overdrive"].forEach((id) => {
-    const b = document.getElementById(id);
-    b.disabled = false;
-    b.classList.remove("active-glow");
-  });
+  state.p1MaxHp = 100;
+  state.p1Hp = 100;
+  state.p2MaxHp = state.battleType === "pvp" ? 150 : boss.hp + (state.stage - 1) * 40;
+  state.p2Hp = state.p2MaxHp;
+  state.rage = 100;
+  state.shieldCharges = 2;
+  state.healCharges = 2;
+  state.bossAttackTimer = 0;
+  state.paused = false;
+  state.inBattle = true;
+  projectiles = [];
 
-  document.getElementById("stage-num").textContent = state.stage;
-  document.getElementById("boss-name").textContent = boss.name;
+  document.getElementById("shield-charges").textContent = "2";
+  document.getElementById("heal-charges").textContent = "2";
+  document.getElementById("btn-shield").disabled = false;
+  document.getElementById("btn-heal").disabled = false;
+
+  document.getElementById("left-fighter-name").textContent = `${hero.avatar} Lv.${state.stage}`;
+  document.getElementById("boss-name").textContent = state.battleType === "pvp" ? "Rival Mage 🧝‍♀️" : boss.name;
   updateHud();
-  startPuzzleStep();
 }
 
 function updateHud() {
-  document.getElementById("player-hp-fill").style.width = `${Math.max(0, (state.playerHp / state.playerMaxHp) * 100)}%`;
-  document.getElementById("player-hp-text").textContent = `${Math.max(0, state.playerHp)} / ${state.playerMaxHp}`;
-  document.getElementById("boss-hp-fill").style.width = `${Math.max(0, (state.bossHp / state.bossMaxHp) * 100)}%`;
-  document.getElementById("boss-hp-text").textContent = `${Math.max(0, state.bossHp)} / ${state.bossMaxHp}`;
+  document.getElementById("player-hp-fill").style.width = `${(state.p1Hp / state.p1MaxHp) * 100}%`;
+  document.getElementById("player-hp-text").textContent = `${state.p1Hp} / ${state.p1MaxHp}`;
+  document.getElementById("boss-hp-fill").style.width = `${(state.p2Hp / state.p2MaxHp) * 100}%`;
+  document.getElementById("boss-hp-text").textContent = `${state.p2Hp} / ${state.p2MaxHp}`;
   document.getElementById("current-score").textContent = state.score;
-  document.getElementById("combo-text").textContent = `Combo x${state.combo}`;
+  document.getElementById("combo-text").textContent = `Stage ${state.stage}`;
 }
 
-// STEP 1: 3 ROTATING MINI-PUZZLES
-function startPuzzleStep() {
-  document.getElementById("puzzle-panel").classList.remove("hidden");
-  document.getElementById("quiz-panel").classList.add("hidden");
-  document.getElementById("turn-panel").classList.add("hidden");
+function handleVictory() {
+  state.inBattle = false;
+  spawnFireBurst(canvas.width - 75, canvas.height * 0.5, "#ff3c00", 90);
+  playSound(760, "triangle", 0.45);
 
-  const puzzleTypes = ["memory", "ascending", "math_target"];
-  const pType = puzzleTypes[state.turnCount % puzzleTypes.length];
-  state.turnCount++;
-
-  const size = state.mode === "junior" ? 3 : 4;
-  const totalTiles = size * size;
-  const grid = document.getElementById("puzzle-grid");
-  grid.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
-  grid.innerHTML = "";
-
-  state.charge = profile.selectedHero === "mage" ? 55 : 50;
-  document.getElementById("charge-percent").textContent = `${state.charge}%`;
-
-  // PUZZLE A: FIRE RUNE MEMORY
-  if (pType === "memory") {
-    const targetCount = state.mode === "junior" ? 3 : state.mode === "explorer" ? 4 : 5;
-    document.getElementById("puzzle-title").textContent = "🧩 Puzzle 1: Fire Rune Memory";
-    document.getElementById("battle-banner").textContent = "Memorize the Glowing Runes!";
-    document.getElementById("puzzle-hint").textContent = "Watch closely...";
-
-    const targets = new Set();
-    while (targets.size < targetCount) targets.add(Math.floor(Math.random() * totalTiles));
-
-    let found = 0;
-    let locked = true;
-    const tiles = [];
-
-    for (let i = 0; i < totalTiles; i++) {
-      const tile = document.createElement("button");
-      tile.className = "rune-tile";
-      tile.textContent = targets.has(i) ? "🔥" : "🪨";
-      if (targets.has(i)) tile.classList.add("lit");
-
-      tile.addEventListener("click", () => {
-        if (locked || tile.classList.contains("solved") || tile.classList.contains("wrong")) return;
-        if (targets.has(i)) {
-          tile.classList.add("solved");
-          tile.textContent = "🔥";
-          found++;
-          state.charge = Math.min(100, 50 + Math.round((found / targetCount) * 50));
-          document.getElementById("charge-percent").textContent = `${state.charge}%`;
-          playTone(440 + found * 80, "triangle", 0.12);
-          if (found === targetCount) {
-            locked = true;
-            unlockAchievement("full_charge");
-            setTimeout(startQuizStep, 400);
-          }
-        } else {
-          tile.classList.add("wrong");
-          tile.textContent = "💨";
-          playTone(170, "sawtooth", 0.2);
-          locked = true;
-          setTimeout(startQuizStep, 450);
-        }
-      });
-      grid.appendChild(tile);
-      tiles.push(tile);
-    }
-
-    const previewMs = state.mode === "junior" ? 1600 : state.mode === "explorer" ? 1200 : 950;
-    setTimeout(() => {
-      tiles.forEach((t) => {
-        t.classList.remove("lit");
-        t.textContent = "🪨";
-      });
-      locked = false;
-      document.getElementById("puzzle-hint").textContent = `Tap all ${targetCount} hidden fire runes!`;
-    }, previewMs);
-  }
-
-  // PUZZLE B: FLAME NUMBER SEQUENCE (1 -> N)
-  else if (pType === "ascending") {
-    const count = state.mode === "junior" ? 4 : state.mode === "explorer" ? 5 : 6;
-    document.getElementById("puzzle-title").textContent = "🔢 Puzzle 2: Flame Sequence";
-    document.getElementById("battle-banner").textContent = `Tap Numbers 1 to ${count} in Order!`;
-    document.getElementById("puzzle-hint").textContent = `Tap 1 → ${count} in ascending order to charge 100%!`;
-
-    const positions = Array.from({ length: totalTiles }, (_, i) => i).sort(() => Math.random() - 0.5).slice(0, count);
-    let nextExpected = 1;
-
-    for (let i = 0; i < totalTiles; i++) {
-      const tile = document.createElement("button");
-      tile.className = "rune-tile";
-      const numIdx = positions.indexOf(i);
-      if (numIdx !== -1) {
-        const val = numIdx + 1;
-        tile.textContent = val;
-        tile.classList.add("lit");
-        tile.addEventListener("click", () => {
-          if (tile.classList.contains("solved")) return;
-          if (val === nextExpected) {
-            tile.classList.remove("lit");
-            tile.classList.add("solved");
-            state.charge = Math.min(100, 50 + Math.round((nextExpected / count) * 50));
-            document.getElementById("charge-percent").textContent = `${state.charge}%`;
-            playTone(460 + nextExpected * 75, "triangle", 0.12);
-            nextExpected++;
-            if (nextExpected > count) {
-              unlockAchievement("full_charge");
-              setTimeout(startQuizStep, 350);
-            }
-          } else {
-            tile.classList.add("wrong");
-            playTone(170, "sawtooth", 0.2);
-            setTimeout(startQuizStep, 400);
-          }
-        });
-      } else {
-        tile.textContent = "🪨";
-      }
-      grid.appendChild(tile);
-    }
-  }
-
-  // PUZZLE C: SOLAR SUM LOCK
-  else {
-    const targetSum = state.mode === "junior" ? 7 + Math.floor(Math.random() * 5) : 11 + Math.floor(Math.random() * 7);
-    document.getElementById("puzzle-title").textContent = `➕ Puzzle 3: Solar Sum = ${targetSum}`;
-    document.getElementById("battle-banner").textContent = `Tap 2 Numbers That Add Up to ${targetSum}!`;
-    document.getElementById("puzzle-hint").textContent = `Select any two flame numbers whose sum equals ${targetSum}.`;
-
-    const a = Math.max(1, Math.min(9, Math.floor(targetSum / 2)));
-    const b = targetSum - a;
-    const nums = [a, b];
-    while (nums.length < totalTiles) {
-      nums.push(1 + Math.floor(Math.random() * 9));
-    }
-    nums.sort(() => Math.random() - 0.5);
-
-    let firstPick = null;
-    nums.forEach((n) => {
-      const tile = document.createElement("button");
-      tile.className = "rune-tile lit";
-      tile.textContent = n;
-      tile.addEventListener("click", () => {
-        if (tile.classList.contains("solved")) return;
-        if (!firstPick) {
-          firstPick = { tile, val: n };
-          tile.classList.add("solved");
-          playTone(480, "triangle", 0.1);
-        } else if (firstPick.tile !== tile) {
-          if (firstPick.val + n === targetSum) {
-            tile.classList.add("solved");
-            state.charge = 100;
-            document.getElementById("charge-percent").textContent = "100%";
-            playTone(720, "triangle", 0.2);
-            unlockAchievement("full_charge");
-            setTimeout(startQuizStep, 400);
-          } else {
-            tile.classList.add("wrong");
-            playTone(170, "sawtooth", 0.2);
-            setTimeout(startQuizStep, 450);
-          }
-        }
-      });
-      grid.appendChild(tile);
-    });
-  }
-}
-
-// STEP 2: KNOWLEDGE IGNITION
-function startQuizStep() {
-  document.getElementById("puzzle-panel").classList.add("hidden");
-  document.getElementById("quiz-panel").classList.remove("hidden");
-  document.getElementById("battle-banner").textContent = "Step 2: Answer Fast to Unleash Fire!";
-
-  const pool = QUESTIONS.filter((q) => q.mode === state.mode && !state.usedQuestions.includes(q.q));
-  const activePool = pool.length > 0 ? pool : QUESTIONS.filter((q) => q.mode === state.mode);
-  const qObj = activePool[Math.floor(Math.random() * activePool.length)];
-  state.usedQuestions.push(qObj.q);
-  state.currentQuestion = qObj;
-
-  document.getElementById("question-cat").textContent = qObj.cat;
-  document.getElementById("question-text").textContent = qObj.q;
-
-  const optsGrid = document.getElementById("options-grid");
-  optsGrid.innerHTML = "";
-
-  const maxTime = state.mode === "junior" ? 20 : state.mode === "explorer" ? 15 : 12;
-  let timeLeft = maxTime;
-  document.getElementById("quiz-timer").textContent = timeLeft;
-  document.getElementById("timer-fill").style.width = "100%";
-
-  let answered = false;
-  clearInterval(state.timerId);
-  state.timerId = setInterval(() => {
-    timeLeft--;
-    document.getElementById("quiz-timer").textContent = Math.max(0, timeLeft);
-    document.getElementById("timer-fill").style.width = `${(timeLeft / maxTime) * 100}%`;
-    if (timeLeft <= 0 && !answered) {
-      answered = true;
-      clearInterval(state.timerId);
-      resolveBattleTurn(false);
-    }
-  }, 1000);
-
-  qObj.opts.forEach((optText, idx) => {
-    const btn = document.createElement("button");
-    btn.className = "option-btn";
-    btn.textContent = optText;
-    btn.addEventListener("click", () => {
-      if (answered) return;
-      answered = true;
-      clearInterval(state.timerId);
-      const isCorrect = idx === qObj.ans;
-      btn.classList.add(isCorrect ? "correct" : "wrong");
-      if (!isCorrect) {
-        optsGrid.children[qObj.ans].classList.add("correct");
-      }
-      setTimeout(() => resolveBattleTurn(isCorrect), 550);
-    });
-    optsGrid.appendChild(btn);
-  });
-}
-
-// STEP 3: FIRE BATTLE CLASH
-function resolveBattleTurn(isCorrect) {
-  document.getElementById("quiz-panel").classList.add("hidden");
-  document.getElementById("turn-panel").classList.remove("hidden");
-  document.getElementById("next-turn-btn").classList.add("hidden");
-
-  const hero = HEROES.find((h) => h.id === profile.selectedHero) || HEROES[0];
-  const modeMult = state.mode === "junior" ? 1 : state.mode === "explorer" ? 1.25 : 1.5;
-  const overdriveMult = state.overdriveActive ? 2 : 1;
-  state.overdriveActive = false;
-
-  let dmg = 0;
-  let healed = 0;
-
-  if (isCorrect) {
-    dmg = Math.round(((state.charge * 0.45) * (1 + (state.combo - 1) * 0.25) + 20) * hero.dmgMult * overdriveMult);
-    state.score += Math.round(dmg * 10 * modeMult);
-    state.combo = Math.min(5, state.combo + 1);
-    if (state.combo >= 4) unlockAchievement("combo_4");
-
-    if (hero.healOnCrit > 0) {
-      healed = hero.healOnCrit;
-      state.playerHp = Math.min(state.playerMaxHp, state.playerHp + healed);
-    }
-    playTone(600, "square", 0.25);
-    document.getElementById("battle-banner").textContent = `🔥 SUPER FIRE BLAST! (-${dmg} HP)`;
-  } else {
-    dmg = Math.round(state.charge * 0.22 * overdriveMult);
-    state.combo = 1;
-    playTone(220, "sawtooth", 0.25);
-    document.getElementById("battle-banner").textContent = `✨ Spark Attack (-${dmg} HP) — Keep fighting!`;
-  }
-
-  launchProjectile(true, isCorrect, () => {
-    state.bossHp = Math.max(0, state.bossHp - dmg);
-    spawnFloatingText(canvas.width - 65, 55, `-${dmg}${isCorrect ? " CRIT!" : ""}`, "#fbbf24");
-    if (healed > 0) spawnFloatingText(65, 55, `+${healed} HP`, "#4ade80");
-    updateHud();
-
-    if (state.bossHp <= 0) {
-      handleStageWin();
-      return;
-    }
-
-    // Boss Counter-Attack
-    const boss = BOSSES[(state.stage - 1) % BOSSES.length];
-    const bossDmg = isCorrect ? Math.round(boss.atk * 0.35) : boss.atk;
-
-    setTimeout(() => {
-      launchProjectile(false, false, () => {
-        state.playerHp = Math.max(0, state.playerHp - bossDmg);
-        spawnFloatingText(65, 65, `-${bossDmg}`, "#f87171");
-        updateHud();
-
-        if (state.playerHp <= 0) {
-          handleGameOver();
-          return;
-        }
-
-        document.getElementById("turn-title").textContent = isCorrect
-          ? `🔥 Super Blast Dealt ${dmg} DMG!${healed ? ` (+${healed} Hero Heal)` : ""}`
-          : `✨ Spark Attack Dealt ${dmg} DMG!`;
-        document.getElementById("turn-desc").textContent = isCorrect
-          ? `Knowledge Shield blocked 65% of ${boss.name}'s strike (-${bossDmg} HP).`
-          : `${boss.name} hit for ${bossDmg} HP. Answer right to activate your Fire Shield!`;
-        document.getElementById("next-turn-btn").classList.remove("hidden");
-      });
-    }, 380);
-  });
-}
-
-document.getElementById("next-turn-btn").addEventListener("click", startPuzzleStep);
-
-function handleStageWin() {
-  playTone(760, "triangle", 0.35);
-  unlockAchievement("first_win");
-  const modeBonus = state.mode === "master" ? 1.5 : state.mode === "explorer" ? 1.2 : 1;
-  const gemsEarned = Math.round((25 + state.stage * 10) * modeBonus);
-
-  profile.gems += gemsEarned;
+  const gems = Math.round((30 + state.stage * 10) * (state.mode === "master" ? 1.5 : 1));
+  profile.kills++;
+  profile.gems += gems;
   profile.bestScore = Math.max(profile.bestScore, state.score);
   profile.maxStage = Math.max(profile.maxStage, state.stage + 1);
   saveProfile();
 
-  document.getElementById("end-emoji").textContent = "🏆";
-  document.getElementById("end-title").textContent = `Stage ${state.stage} Cleared!`;
-  document.getElementById("end-summary").textContent = `Score: ${state.score} • Max Combo: x${state.combo}`;
-  document.getElementById("end-gems").textContent = `+${gemsEarned} 💎 Fire Gems Earned!`;
+  document.getElementById("end-emoji").textContent = "💀🔥";
+  document.getElementById("end-title").textContent = "MONSTER ANNIHILATED!";
+  document.getElementById("end-summary").textContent = `Total Kills: ${profile.kills} • Score: ${state.score}`;
+  document.getElementById("end-gems").textContent = `+${gems} 💎 Fire Gems Looted!`;
 
   const btn = document.getElementById("modal-primary-btn");
-  btn.textContent = "Battle Next Boss 🔥";
-  btn.onclick = () => {
-    state.stage++;
-    startStage();
-  };
+  btn.textContent = "Hunt Next Monster 🔥";
+  btn.onclick = () => { state.stage++; startBattle(); };
   document.getElementById("end-modal").classList.remove("hidden");
 }
 
-function handleGameOver() {
-  playTone(150, "sawtooth", 0.4);
-  const gemsEarned = Math.max(5, Math.round(state.score / 250));
-  profile.gems += gemsEarned;
+function handleDefeat() {
+  state.inBattle = false;
+  playSound(120, "sawtooth", 0.45);
   profile.bestScore = Math.max(profile.bestScore, state.score);
   saveProfile();
 
-  document.getElementById("end-emoji").textContent = "💫";
-  document.getElementById("end-title").textContent = "Valiant Effort!";
-  document.getElementById("end-summary").textContent = `Reached Stage ${state.stage} with ${state.score} points!`;
-  document.getElementById("end-gems").textContent = `+${gemsEarned} 💎 Participation Gems Earned!`;
+  document.getElementById("end-emoji").textContent = "💥";
+  document.getElementById("end-title").textContent = "Defeated in Battle!";
+  document.getElementById("end-summary").textContent = `Score: ${state.score} • Keep upgrading your hero!`;
+  document.getElementById("end-gems").textContent = "+5 💎 Survival Gems";
+  profile.gems += 5;
+  saveProfile();
 
   const btn = document.getElementById("modal-primary-btn");
-  btn.textContent = "Play Again 🔄";
-  btn.onclick = () => {
-    state.stage = 1;
-    state.score = 0;
-    state.combo = 1;
-    startStage();
-  };
+  btn.textContent = "Fight Again ⚔️";
+  btn.onclick = () => { state.stage = 1; state.score = 0; startBattle(); };
   document.getElementById("end-modal").classList.remove("hidden");
 }
