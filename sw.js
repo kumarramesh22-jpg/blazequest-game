@@ -1,4 +1,4 @@
-const CACHE_NAME = "blazequest-v5-music";
+const CACHE_NAME = "blazequest-v6-trophy";
 const ASSETS = [
   "./",
   "./index.html",
