@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#ff3c00" />
-  <meta name="description" content="BlazeQuest: Real-Time Fire Battle, Custom Soundtracks & 100+ Bilingual Questions" />
+  <meta name="description" content="BlazeQuest v6: Trophy Room, Enraged Boss Battles, Volcano Ultimate & 105 Bilingual Questions" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
   <link rel="manifest" href="manifest.json" />
@@ -16,7 +16,7 @@
   <div id="app">
     <!-- Top Header -->
     <header class="top-bar">
-      <div class="brand">🔥 BlazeQuest <span class="ver-tag">v5</span></div>
+      <div class="brand">🔥 BlazeQuest <span class="ver-tag">v6</span></div>
       <div class="top-controls">
         <button id="music-btn" class="lang-btn" title="Change Soundtrack">🎵 Arena</button>
         <button id="lang-btn" class="lang-btn" title="Switch Language">EN | తెలుగు</button>
@@ -31,7 +31,7 @@
       <div class="hero-card">
         <div class="flame-emblem">🔥🐉⚔️</div>
         <h1>BlazeQuest</h1>
-        <p id="ui-subtitle" class="subtitle">105 Bilingual Questions • Custom Battle Synths • Fire Boss Arena</p>
+        <p id="ui-subtitle" class="subtitle">105 Bilingual Questions • Enraged Bosses • Volcano Ultimate</p>
         <div class="stats-pill">
           <span>💀 Kills: <strong id="total-kills">0</strong></span>
           <span>🏆 Best: <strong id="best-score">0</strong></span>
@@ -47,44 +47,50 @@
 
       <!-- Unlockable Fire Warriors -->
       <div class="section-row">
-        <h2 id="ui-hero-lbl" class="section-label">1. Choose Fire Warrior</h2>
+        <h2 class="section-label">1. Choose Fire Warrior</h2>
         <span class="tiny-hint">Tap to equip/unlock</span>
       </div>
       <div id="hero-selector" class="hero-grid"></div>
 
       <!-- Age / Difficulty Modes -->
-      <h2 id="ui-mode-lbl" class="section-label">2. Enter Battle Arena</h2>
+      <h2 class="section-label">2. Enter Battle Arena</h2>
       <div class="mode-grid">
         <button class="mode-card junior" data-mode="junior">
           <div class="mode-icon">🐣</div>
           <div class="mode-info">
-            <h3 id="ui-junior-t">Junior Warrior (Ages 6–12)</h3>
-            <p id="ui-junior-d">35 Fun Questions • Fast Fireballs • 3×3 Puzzles</p>
+            <h3>Junior Warrior (Ages 6–12)</h3>
+            <p>35 Fun Questions • Fast Fireballs • 3×3 Puzzles</p>
           </div>
           <span class="play-arrow">⚔️</span>
         </button>
         <button class="mode-card explorer" data-mode="explorer">
           <div class="mode-icon">🧭</div>
           <div class="mode-info">
-            <h3 id="ui-explorer-t">Flame Knight (Teens & Adults)</h3>
-            <p id="ui-explorer-d">35 India & World GK • Heavy Bosses • 4×4 Puzzles</p>
+            <h3>Flame Knight (Teens & Adults)</h3>
+            <p>35 India & World GK • Enraged Bosses • 4×4 Puzzles</p>
           </div>
           <span class="play-arrow">⚔️</span>
         </button>
         <button class="mode-card master" data-mode="master">
           <div class="mode-icon">🐉</div>
           <div class="mode-info">
-            <h3 id="ui-master-t">Inferno Master (Hardcore & Seniors)</h3>
-            <p id="ui-master-d">35 Deep Science & Logic • Fierce Titans • 1.5× Gems</p>
+            <h3>Inferno Master (Hardcore & Seniors)</h3>
+            <p>35 Deep Science & Logic • Fierce Titans • 1.5× Gems</p>
           </div>
           <span class="play-arrow">⚔️</span>
         </button>
       </div>
+
+      <!-- RESTORED TROPHY ROOM -->
+      <div class="section-row">
+        <h2 class="section-label">🏆 Trophy Room</h2>
+        <span class="tiny-hint" id="trophy-count">0 / 6 Unlocked</span>
+      </div>
+      <div id="achievements-row" class="achievements-grid"></div>
     </main>
 
     <!-- LIVE ACTION BATTLE SCREEN -->
     <main id="game-screen" class="screen">
-      <!-- Live Battle Canvas -->
       <section class="arena-wrapper">
         <div class="hud-row">
           <div class="fighter-hud">
@@ -103,14 +109,15 @@
           </div>
         </div>
 
-        <!-- Full-Action Canvas -->
+        <!-- Interactive Battle Canvas (Tap to Shoot OR Tap Enemy Orbs to Deflect!) -->
         <canvas id="battle-canvas"></canvas>
 
-        <!-- Fire Energy Meter -->
+        <!-- Fire Rage Meter + Volcano Ultimate -->
         <div class="energy-row">
-          <span>🔥 Fire Rage:</span>
+          <span>🔥 Rage:</span>
           <div class="energy-bar"><div id="rage-fill" class="energy-fill"></div></div>
           <strong id="rage-text">100%</strong>
+          <button id="btn-volcano" class="ult-btn" title="Unleash 8-Meteor Volcano Cataclysm at 100% Rage!">🌋 ULT</button>
         </div>
 
         <!-- LIVE ACTION ATTACK DECK -->
@@ -132,7 +139,7 @@
           </button>
         </div>
 
-        <!-- Mini Heal / Shield Bar -->
+        <!-- Shield / Heal Bar -->
         <div class="sub-actions">
           <button id="btn-shield" class="mini-btn">🛡️ Fire Shield (<span id="shield-charges">2</span>)</button>
           <button id="btn-heal" class="mini-btn">🧪 Heal +40 (<span id="heal-charges">2</span>)</button>
