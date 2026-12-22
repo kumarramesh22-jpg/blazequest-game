@@ -1,4 +1,4 @@
-const CACHE_NAME = "blazequest-v1";
+const CACHE_NAME = "blazequest-v2";
 const ASSETS = [
   "./",
   "./index.html",
