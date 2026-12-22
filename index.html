@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#ff3c00" />
-  <meta name="description" content="BlazeQuest: Real-Time Fire Battle, Action Shooting, Puzzle & Knowledge Arena" />
+  <meta name="description" content="BlazeQuest: Real-Time Fire Battle, Custom Soundtracks & 100+ Bilingual Questions" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
   <link rel="manifest" href="manifest.json" />
@@ -16,11 +16,12 @@
   <div id="app">
     <!-- Top Header -->
     <header class="top-bar">
-      <div class="brand">🔥 BlazeQuest <span class="ver-tag">BATTLE</span></div>
+      <div class="brand">🔥 BlazeQuest <span class="ver-tag">v5</span></div>
       <div class="top-controls">
-        <button id="lang-btn" class="lang-btn">EN | తెలుగు</button>
+        <button id="music-btn" class="lang-btn" title="Change Soundtrack">🎵 Arena</button>
+        <button id="lang-btn" class="lang-btn" title="Switch Language">EN | తెలుగు</button>
         <span class="gem-pill">💎 <strong id="gems-display">0</strong></span>
-        <button id="sound-btn" class="icon-btn" title="Toggle Sound">🔊</button>
+        <button id="sound-btn" class="icon-btn" title="Toggle SFX">🔊</button>
         <button id="home-btn" class="icon-btn hidden" title="Home">🏠</button>
       </div>
     </header>
@@ -30,7 +31,7 @@
       <div class="hero-card">
         <div class="flame-emblem">🔥🐉⚔️</div>
         <h1>BlazeQuest</h1>
-        <p id="ui-subtitle" class="subtitle">Blast Monsters • Solve Fire Puzzles • Unleash Knowledge Meteors</p>
+        <p id="ui-subtitle" class="subtitle">105 Bilingual Questions • Custom Battle Synths • Fire Boss Arena</p>
         <div class="stats-pill">
           <span>💀 Kills: <strong id="total-kills">0</strong></span>
           <span>🏆 Best: <strong id="best-score">0</strong></span>
@@ -58,7 +59,7 @@
           <div class="mode-icon">🐣</div>
           <div class="mode-info">
             <h3 id="ui-junior-t">Junior Warrior (Ages 6–12)</h3>
-            <p id="ui-junior-d">Fast Fireballs • Easy 3×3 Puzzles • Fun Trivia</p>
+            <p id="ui-junior-d">35 Fun Questions • Fast Fireballs • 3×3 Puzzles</p>
           </div>
           <span class="play-arrow">⚔️</span>
         </button>
@@ -66,7 +67,7 @@
           <div class="mode-icon">🧭</div>
           <div class="mode-info">
             <h3 id="ui-explorer-t">Flame Knight (Teens & Adults)</h3>
-            <p id="ui-explorer-d">Heavy Bosses • 4×4 Action Puzzles • India & World GK</p>
+            <p id="ui-explorer-d">35 India & World GK • Heavy Bosses • 4×4 Puzzles</p>
           </div>
           <span class="play-arrow">⚔️</span>
         </button>
@@ -74,7 +75,7 @@
           <div class="mode-icon">🐉</div>
           <div class="mode-info">
             <h3 id="ui-master-t">Inferno Master (Hardcore & Seniors)</h3>
-            <p id="ui-master-d">Fierce Titans • Rapid Brain Puzzles • 1.5× Gems</p>
+            <p id="ui-master-d">35 Deep Science & Logic • Fierce Titans • 1.5× Gems</p>
           </div>
           <span class="play-arrow">⚔️</span>
         </button>
@@ -112,7 +113,7 @@
           <strong id="rage-text">100%</strong>
         </div>
 
-        <!-- LIVE ACTION ATTACK DECK (Always Active!) -->
+        <!-- LIVE ACTION ATTACK DECK -->
         <div id="combat-deck" class="combat-deck">
           <button id="btn-fireball" class="atk-btn fire">
             <span class="atk-icon">🔥</span>
@@ -138,7 +139,7 @@
         </div>
       </section>
 
-      <!-- POP-UP PUZZLE OVERLAY (Triggered when tapping Puzzle Wave) -->
+      <!-- POP-UP PUZZLE OVERLAY -->
       <section id="puzzle-panel" class="action-panel hidden">
         <div class="panel-header">
           <h3 id="puzzle-title">🧩 Solve Fast for 3× Flame Wave!</h3>
@@ -148,7 +149,7 @@
         <div id="puzzle-grid" class="puzzle-grid"></div>
       </section>
 
-      <!-- POP-UP KNOWLEDGE METEOR OVERLAY (Triggered when tapping Brain Meteor) -->
+      <!-- POP-UP KNOWLEDGE METEOR OVERLAY -->
       <section id="quiz-panel" class="action-panel hidden">
         <div class="panel-header">
           <span id="question-cat" class="cat-badge">☄️ Meteor Strike</span>
