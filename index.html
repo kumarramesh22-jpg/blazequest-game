@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ff5500" />
+  <meta name="description" content="BlazeQuest: Offline Battle, Fire, Puzzle & Knowledge Game for all ages" />
+  <link rel="manifest" href="manifest.json" />
+  <title>BlazeQuest: Fire & Knowledge Arena</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">🔥 BlazeQuest</div>
+      <div class="top-controls">
+        <span id="offline-badge" class="badge hidden">Offline Ready</span>
+        <button id="sound-btn" class="icon-btn" title="Toggle Sound">🔊</button>
+        <button id="home-btn" class="icon-btn hidden" title="Home">🏠</button>
+      </div>
+    </header>
+
+    <!-- HOME SCREEN -->
+    <main id="home-screen" class="screen active">
+      <div class="hero-card">
+        <div class="flame-emblem">🔥⚔️🧠</div>
+        <h1>BlazeQuest</h1>
+        <p class="subtitle">Solve Puzzles • Ignite Knowledge • Win Fire Battles</p>
+        <div class="stats-pill">
+          <span>🏆 Best Score: <strong id="best-score">0</strong></span>
+          <span>⭐ Max Stage: <strong id="max-stage">1</strong></span>
+        </div>
+      </div>
+
+      <h2 class="section-label">Choose Your Age / Skill Mode</h2>
+      <div class="mode-grid">
+        <button class="mode-card junior" data-mode="junior">
+          <div class="mode-icon">🐣</div>
+          <div class="mode-info">
+            <h3>Junior (Ages 6–12)</h3>
+            <p>3×3 Pattern Match • Fun Basic Trivia • Forgiving Timer</p>
+          </div>
+        </button>
+        <button class="mode-card explorer" data-mode="explorer">
+          <div class="mode-icon">🧭</div>
+          <div class="mode-info">
+            <h3>Explorer (Teens & Adults)</h3>
+            <p>4×4 Tile Memory • General Knowledge • Medium Timer</p>
+          </div>
+        </button>
+        <button class="mode-card master" data-mode="master">
+          <div class="mode-icon">🐉</div>
+          <div class="mode-info">
+            <h3>Master (Brainiacs & Seniors)</h3>
+            <p>4×4 Fast Grid • Deep Trivia • High Combo Multiplier</p>
+          </div>
+        </button>
+      </div>
+    </main>
+
+    <!-- GAMEPLAY SCREEN -->
+    <main id="game-screen" class="screen">
+      <!-- Battle Canvas Arena -->
+      <section class="arena-wrapper">
+        <div class="hud-row">
+          <div class="fighter-hud">
+            <span class="fighter-name">🧙‍♂️ You (Lv.<span id="stage-num">1</span>)</span>
+            <div class="hp-bar"><div id="player-hp-fill" class="hp-fill player"></div></div>
+            <small id="player-hp-text">100 / 100</small>
+          </div>
+          <div class="score-hud">
+            <div class="score-val" id="current-score">0</div>
+            <div class="combo-val" id="combo-text">Combo x1</div>
+          </div>
+          <div class="fighter-hud right">
+            <span class="fighter-name" id="boss-name">Shadow Imp 👾</span>
+            <div class="hp-bar"><div id="boss-hp-fill" class="hp-fill boss"></div></div>
+            <small id="boss-hp-text">100 / 100</small>
+          </div>
+        </div>
+        <canvas id="battle-canvas"></canvas>
+        <div id="battle-banner" class="battle-banner">Step 1: Charge Your Fire!</div>
+      </section>
+
+      <!-- STEP 1: PUZZLE PANEL -->
+      <section id="puzzle-panel" class="action-panel">
+        <div class="panel-header">
+          <h3>🧩 Step 1: Tap All Glowing Fire Runes!</h3>
+          <span class="charge-pill">Charge: <strong id="charge-percent">50%</strong></span>
+        </div>
+        <p class="panel-hint" id="puzzle-hint">Memorize the lit tiles, then tap them to charge your fireball!</p>
+        <div id="puzzle-grid" class="puzzle-grid"></div>
+      </section>
+
+      <!-- STEP 2: KNOWLEDGE PANEL -->
+      <section id="quiz-panel" class="action-panel hidden">
+        <div class="panel-header">
+          <h3>🧠 Step 2: Ignite Your Attack!</h3>
+          <span class="timer-pill">⏱️ <strong id="quiz-timer">15</strong>s</span>
+        </div>
+        <div class="timer-bar"><div id="timer-fill" class="timer-fill"></div></div>
+        <p id="question-text" class="question-text">Loading question...</p>
+        <div id="options-grid" class="options-grid"></div>
+      </section>
+
+      <!-- STEP 3: BATTLE LOG / NEXT TURN -->
+      <section id="turn-panel" class="action-panel hidden">
+        <div id="turn-result-box" class="turn-result-box">
+          <h3 id="turn-title">🔥 Super Fire Blast!</h3>
+          <p id="turn-desc">You dealt 45 damage!</p>
+        </div>
+        <button id="next-turn-btn" class="primary-btn">Next Charge ⚡</button>
+      </section>
+    </main>
+
+    <!-- GAME OVER / VICTORY MODAL -->
+    <div id="end-modal" class="modal hidden">
+      <div class="modal-card">
+        <div id="end-emoji" class="end-emoji">🏆</div>
+        <h2 id="end-title">Stage Cleared!</h2>
+        <p id="end-summary">Score: 0</p>
+        <div class="modal-actions">
+          <button id="modal-primary-btn" class="primary-btn">Next Boss 🔥</button>
+          <button id="modal-home-btn" class="secondary-btn">Change Mode</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
