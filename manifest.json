@@ -1,0 +1,9 @@
+{
+  "name": "BlazeQuest: Fire & Knowledge Arena",
+  "short_name": "BlazeQuest",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0d0917",
+  "theme_color": "#ff5500",
+  "description": "Offline puzzle, knowledge, and fire battle game for all ages."
+}
